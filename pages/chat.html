@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Chat (Simulation) – ITI Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header id="app-header" class="site-header"></header>
+  <main class="main-content container">
+    <h1>Community Chat <span class="badge badge-progress">Front-End Simulation Only</span></h1>
+    <div class="notice-banner">
+      <strong>Simulation Notice:</strong> Messages do not reach other students or external servers. They are stored locally in this browser only.
+    </div>
+
+    <div class="chat-layout">
+      <aside class="card">
+        <h3 style="margin-bottom:0.25rem;">Channels</h3>
+        <div style="display:flex; flex-direction:column; gap:0.4rem;">
+          <button class="tab-btn active" data-channel="general">#general</button>
+          <button class="tab-btn" data-channel="freelance-talk">#freelance-talk</button>
+          <button class="tab-btn" data-channel="help-desk">#help-desk</button>
+        </div>
+      </aside>
+
+      <section class="card">
+        <h3 id="active-channel-title">#general</h3>
+        <div id="chat-messages" class="chat-messages"></div>
+        <form id="chat-form" style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+          <input id="chat-input" type="text" required placeholder="Type a simulated message..." />
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer id="app-footer" class="site-footer"></footer>
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/chat.js"></script>
+</body>
+</html>

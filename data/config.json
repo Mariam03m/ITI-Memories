@@ -1,0 +1,11 @@
+{
+  "appName": "ITI Memories",
+  "motto": "Learn Together. Build Together. Grow Together. Remember Forever.",
+  "branchName": "ITI Assiut Branch",
+  "intake": "Intake 46",
+  "track": "Client-Side & Software Engineering",
+  "accentColor": "#C85A32",
+  "graduationDate": "2027-04-01T18:00:00",
+  "defaultTheme": "light",
+  "storageKeyPrefix": "iti_memories_assiut_46_"
+}

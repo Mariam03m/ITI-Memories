@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Corner – ITI Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header id="app-header" class="site-header"></header>
+
+  <main class="main-content container">
+    <h1>Birthday Corner</h1>
+    <p class="text-muted">Celebrate classmates today and check upcoming intake birthdays.</p>
+
+    <section id="today-birthdays" class="card" style="margin-bottom:1.5rem;"></section>
+
+    <form id="wish-form" class="card form-grid" style="margin-bottom:1.5rem;" novalidate>
+      <h3>Send a Local Birthday Note</h3>
+      <div class="grid-2">
+        <div class="form-field">
+          <label for="wish-recipient">Classmate</label>
+          <select id="wish-recipient"></select>
+        </div>
+        <div class="form-field">
+          <label for="wish-text">Message</label>
+          <input id="wish-text" type="text" required placeholder="Wishing you a great year ahead!" />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-small" style="width:fit-content;">Post Wish (Local Browser)</button>
+      <div id="wishes-list" class="text-muted" style="font-size:0.88rem;"></div>
+    </form>
+
+    <h2>Upcoming Roster Birthdays</h2>
+    <div id="birthdays-list" class="grid-3"></div>
+  </main>
+
+  <footer id="app-footer" class="site-footer"></footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/birthday.js"></script>
+</body>
+</html>

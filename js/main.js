@@ -1,0 +1,162 @@
+/* ==========================================================================
+   ITI Memories - Shared Layout, Theme & Navigation (main.js)
+   ========================================================================== */
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function applyTheme(config) {
+  const themeKey = `${config.storageKeyPrefix || "iti_memories_"}theme`;
+  const savedTheme = localStorage.getItem(themeKey) || config.defaultTheme || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  if (config.accentColor) {
+    document.documentElement.style.setProperty("--accent-primary", config.accentColor);
+  }
+  return savedTheme;
+}
+
+function toggleTheme(config) {
+  const themeKey = `${config.storageKeyPrefix || "iti_memories_"}theme`;
+  const current = document.documentElement.getAttribute("data-theme") || "light";
+  const next = current === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem(themeKey, next);
+  const btn = document.getElementById("theme-toggle-btn");
+  if (btn) btn.textContent = next === "dark" ? "Light" : "Dark";
+}
+
+function renderSharedChrome(config) {
+  const inPages = window.location.pathname.includes("/pages/");
+  const root = inPages ? "../" : "./";
+  const pagesDir = inPages ? "./" : "./pages/";
+  const activeUser = getActiveUser(config);
+  const currentTheme = applyTheme(config);
+
+  const headerEl = document.getElementById("app-header");
+  if (headerEl) {
+    headerEl.innerHTML = `
+      <div class="container nav-inner">
+        <a class="brand-link" href="${root}index.html">
+          <span class="brand-title">${escapeHtml(config.appName)}</span>
+          <span class="brand-meta">${escapeHtml(config.branchName)} • ${escapeHtml(config.intake)}</span>
+        </a>
+
+        <button
+          id="hamburger-btn"
+          class="hamburger-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >☰</button>
+
+        <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
+          <a href="${root}index.html">Home</a>
+          <a href="${pagesDir}freelance.html">Freelance Hub</a>
+          <a href="${pagesDir}memories.html">Memories</a>
+          <a href="${pagesDir}students.html">Students</a>
+          <a href="${pagesDir}birthday.html">Birthdays</a>
+
+          <div class="nav-dropdown">
+            <button id="more-menu-btn" class="dropdown-toggle" type="button" aria-expanded="false">
+              More ▾
+            </button>
+            <div id="more-dropdown" class="dropdown-menu" role="menu">
+              <a href="${pagesDir}showcase.html">Project Showcase</a>
+              <a href="${pagesDir}books.html">Book Club</a>
+              <a href="${pagesDir}cinema.html">Soft Skills Cinema</a>
+              <a href="${pagesDir}timeline.html">Journey Timeline</a>
+              <a href="${pagesDir}chat.html">Community Chat (Sim)</a>
+              <a href="${pagesDir}setup.html">Setup &amp; Export/Import</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="nav-actions">
+          <span class="demo-pill" title="Demo Identity – Not Real Login">
+            Demo: ${escapeHtml(activeUser.name)} (Not real login)
+          </span>
+          <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle dark mode">
+            ${currentTheme === "dark" ? "Light" : "Dark"}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  const footerEl = document.getElementById("app-footer");
+  if (footerEl) {
+    footerEl.innerHTML = `
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <strong>${escapeHtml(config.appName)}</strong>
+            <p>${escapeHtml(config.motto)}</p>
+          </div>
+          <div>
+            <strong>${escapeHtml(config.branchName)} — ${escapeHtml(config.intake)}</strong>
+            <p class="text-muted">Reusable template powered by config.json &amp; vanilla JS.</p>
+          </div>
+          <div>
+            <strong>Browser Storage Notice</strong>
+            <p class="text-muted">Data stays in this browser's LocalStorage (~5 MB limit) and does not sync across students.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Client-Side Development Project • Vanilla HTML5, CSS3 &amp; ES6</span>
+          <a href="${pagesDir}setup.html">Template Setup &amp; JSON Backup</a>
+        </div>
+      </div>
+    `;
+  }
+
+  const currentFile = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll("#primary-nav a").forEach((link) => {
+    const hrefFile = link.getAttribute("href").split("/").pop();
+    if (hrefFile === currentFile) {
+      link.classList.add("active");
+    }
+  });
+
+  const themeBtn = document.getElementById("theme-toggle-btn");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => toggleTheme(config));
+  }
+
+  const burger = document.getElementById("hamburger-btn");
+  const nav = document.getElementById("primary-nav");
+  if (burger && nav) {
+    burger.addEventListener("click", () => {
+      const expanded = burger.getAttribute("aria-expanded") === "true";
+      burger.setAttribute("aria-expanded", String(!expanded));
+      nav.classList.toggle("open");
+    });
+  }
+
+  const moreBtn = document.getElementById("more-menu-btn");
+  const dropdown = document.getElementById("more-dropdown");
+  if (moreBtn && dropdown) {
+    moreBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = dropdown.classList.toggle("open");
+      moreBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.addEventListener("click", () => {
+      dropdown.classList.remove("open");
+      moreBtn.setAttribute("aria-expanded", "false");
+    });
+  }
+}
+
+async function bootPage(pageInitCallback) {
+  const appState = await initAppData();
+  renderSharedChrome(appState.config);
+  if (typeof pageInitCallback === "function") {
+    pageInitCallback(appState);
+  }
+}

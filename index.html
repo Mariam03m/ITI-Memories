@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITI Memories – Learn, Collaborate &amp; Remember</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <header id="app-header" class="site-header"></header>
+
+  <main class="main-content container">
+    <section class="hero-card" aria-labelledby="hero-heading">
+      <span id="hero-badge" class="intake-badge">Loading intake...</span>
+      <h1 id="hero-heading">ITI Memories</h1>
+      <p id="hero-motto" class="motto-line"></p>
+      <p id="hero-subtext" class="text-muted"></p>
+      <div id="graduation-countdown" class="countdown-box" aria-live="polite"></div>
+      <div style="margin-top: 1rem; display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a class="btn btn-primary" href="./pages/freelance.html">Explore Freelance Hub</a>
+        <a class="btn btn-secondary" href="./pages/memories.html">Open Memories Wall</a>
+      </div>
+    </section>
+
+    <section class="stats-grid" id="home-stats" aria-label="Intake overview counts"></section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Featured Freelance Gigs</h2>
+        <a class="btn btn-secondary btn-small" href="./pages/freelance.html">All Gigs →</a>
+      </div>
+      <div id="home-projects-grid" class="grid-3"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Recent Polaroid Memories</h2>
+        <a class="btn btn-secondary btn-small" href="./pages/memories.html">Memories Wall →</a>
+      </div>
+      <div id="home-memories-grid" class="grid-3"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Birthday Corner</h2>
+        <a class="btn btn-secondary btn-small" href="./pages/birthday.html">All Birthdays →</a>
+      </div>
+      <div id="home-birthdays-box" class="card"></div>
+    </section>
+  </main>
+
+  <footer id="app-footer" class="site-footer"></footer>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/home.js"></script>
+</body>
+</html>

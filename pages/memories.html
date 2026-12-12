@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memories Wall – ITI Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header id="app-header" class="site-header"></header>
+
+  <main class="main-content container">
+    <div class="section-header">
+      <div>
+        <h1>Memories Wall</h1>
+        <p class="text-muted">Polaroid snapshots from labs, study sprints, and intake moments.</p>
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <button id="shuffle-memory-btn" class="btn btn-secondary" type="button">Shuffle Spotlight</button>
+        <button id="toggle-mem-form-btn" class="btn btn-primary" type="button">+ Add Memory</button>
+      </div>
+    </div>
+
+    <form id="add-memory-form" class="card form-grid" style="display:none; margin-bottom:1.5rem;" novalidate>
+      <h3>New Polaroid Memory</h3>
+      <div class="grid-2">
+        <div class="form-field">
+          <label for="mem-title">Title *</label>
+          <input id="mem-title" type="text" required placeholder="e.g., Late-Night Debugging Win" />
+        </div>
+        <div class="form-field">
+          <label for="mem-category">Category</label>
+          <select id="mem-category">
+            <option value="Labs & Coding">Labs &amp; Coding</option>
+            <option value="Events">Events</option>
+            <option value="Funny Moments">Funny Moments</option>
+            <option value="Graduation">Graduation</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="mem-caption">Caption *</label>
+        <textarea id="mem-caption" rows="2" required placeholder="Write a short memory caption..."></textarea>
+      </div>
+      <div class="grid-2">
+        <div class="form-field">
+          <label for="mem-img">Photo URL (optional — avoids large LocalStorage strings)</label>
+          <input id="mem-img" type="url" placeholder="https://..." />
+        </div>
+        <div class="form-field">
+          <label for="mem-color">Polaroid Backdrop Tint</label>
+          <select id="mem-color">
+            <option value="#EADBC8">Warm Sand</option>
+            <option value="#E7D3CD">Soft Clay</option>
+            <option value="#DCE5DC">Sage Mist</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Save Memory</button>
+    </form>
+
+    <div class="toolbar">
+      <select id="mem-category-filter" aria-label="Filter memories by category" style="width:auto;">
+        <option value="ALL">All Categories</option>
+        <option value="Labs & Coding">Labs &amp; Coding</option>
+        <option value="Events">Events</option>
+        <option value="Funny Moments">Funny Moments</option>
+        <option value="Graduation">Graduation</option>
+      </select>
+    </div>
+
+    <div id="memories-grid" class="grid-3"></div>
+  </main>
+
+  <footer id="app-footer" class="site-footer"></footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/memories.js"></script>
+</body>
+</html>

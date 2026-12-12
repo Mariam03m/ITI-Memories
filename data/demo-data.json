@@ -1,0 +1,214 @@
+{
+  "students": [
+    {
+      "id": "stu_01",
+      "name": "Nourhan El-Sayed",
+      "track": "Client-Side & UI Development",
+      "birthDate": "12-12",
+      "bio": "Focuses on accessible layouts, semantic HTML, and vanilla JS state.",
+      "skills": ["HTML5", "CSS3", "JavaScript", "UI/UX", "Git"],
+      "completedProjects": 2,
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_02",
+      "name": "Karim Mansour",
+      "track": "Full-Stack & Web Systems",
+      "birthDate": "03-19",
+      "bio": "Enjoys clean architecture, REST APIs, and technical documentation.",
+      "skills": ["JavaScript", "HTML5", "Git", "SQL", "Testing"],
+      "completedProjects": 1,
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_03",
+      "name": "Salma Abdel-Rahman",
+      "track": "UI/UX & Frontend Craft",
+      "birthDate": "07-08",
+      "bio": "Designs editorial grids, micro-interactions, and responsive prototypes.",
+      "skills": ["CSS3", "UI/UX", "HTML5", "Accessibility"],
+      "completedProjects": 3,
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_04",
+      "name": "Youssef Hassan",
+      "track": "Embedded & Systems Engineering",
+      "birthDate": "12-20",
+      "bio": "Bridges hardware reliability, Linux tooling, and structured C/JS logic.",
+      "skills": ["Linux", "Git", "JavaScript", "Problem Solving"],
+      "completedProjects": 1,
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj_101",
+      "title": "Assiut Book Nook Catalog",
+      "description": "Responsive storefront catalog with live keyword search, skill-matched UI polish, and reading-list filtering.",
+      "ownerId": "stu_01",
+      "requiredSkills": ["HTML5", "CSS3", "JavaScript", "UI/UX"],
+      "slotsTotal": 4,
+      "acceptedMemberIds": ["stu_01", "stu_03"],
+      "pendingApplicantIds": ["stu_02"],
+      "collaborationType": "Paid",
+      "status": "Open",
+      "deadline": "2026-12-28T23:59:00",
+      "repoUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "proj_102",
+      "title": "Intake Study Buddy Matcher",
+      "description": "Peer study-group board where students pair up for labs, code reviews, and interview prep.",
+      "ownerId": "stu_02",
+      "requiredSkills": ["JavaScript", "Git", "Accessibility"],
+      "slotsTotal": 3,
+      "acceptedMemberIds": ["stu_02"],
+      "pendingApplicantIds": ["stu_01"],
+      "collaborationType": "Volunteer",
+      "status": "Open",
+      "deadline": "2027-01-10T18:00:00",
+      "repoUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "proj_103",
+      "title": "Lab Equipment Check-In Board",
+      "description": "Clear status board for tracking shared lab kits and session notes across study teams.",
+      "ownerId": "stu_04",
+      "requiredSkills": ["HTML5", "CSS3", "Linux"],
+      "slotsTotal": 3,
+      "acceptedMemberIds": ["stu_04", "stu_01", "stu_03"],
+      "pendingApplicantIds": [],
+      "collaborationType": "To Be Discussed",
+      "status": "Completed",
+      "deadline": "2026-11-15T12:00:00",
+      "repoUrl": "https://github.com",
+      "liveUrl": "https://example.com"
+    }
+  ],
+  "memories": [
+    {
+      "id": "mem_201",
+      "title": "First Linux Terminal Lab",
+      "caption": "Navigating directories, permissions, and shell commands until everything clicked together.",
+      "category": "Labs & Coding",
+      "authorId": "stu_04",
+      "date": "2026-11-10",
+      "imageUrl": "",
+      "cardColor": "#EADBC8",
+      "likes": 12
+    },
+    {
+      "id": "mem_202",
+      "title": "CSS Grid Breakthrough",
+      "caption": "Finally replacing nested float hacks with clean grid tracks and responsive breakpoints.",
+      "category": "Labs & Coding",
+      "authorId": "stu_01",
+      "date": "2026-11-26",
+      "imageUrl": "",
+      "cardColor": "#E7D3CD",
+      "likes": 19
+    },
+    {
+      "id": "mem_203",
+      "title": "Afternoon Tea & Code Review",
+      "caption": "Comparing notes after a morning sprint and laughing over edge-case bugs.",
+      "category": "Events",
+      "authorId": "stu_03",
+      "date": "2026-12-03",
+      "imageUrl": "",
+      "cardColor": "#EFE5D5",
+      "likes": 15
+    }
+  ],
+  "books": [
+    {
+      "id": "bk_301",
+      "title": "Eloquent JavaScript",
+      "author": "Marijn Haverbeke",
+      "category": "JavaScript",
+      "rating": 5,
+      "review": "Strong exercises on closures, data structures, and browser events.",
+      "recommendedBy": "stu_01"
+    },
+    {
+      "id": "bk_302",
+      "title": "Don't Make Me Think",
+      "author": "Steve Krug",
+      "category": "UX & Design",
+      "rating": 5,
+      "review": "Practical rules for clear navigation, labels, and scannable pages.",
+      "recommendedBy": "stu_03"
+    }
+  ],
+  "cinema": [
+    {
+      "id": "cin_401",
+      "title": "What the Heck Is the Event Loop Anyway?",
+      "speaker": "Philip Roberts",
+      "topic": "JavaScript Runtime",
+      "summary": "Visualizes call stack, task queue, and rendering ticks so async behavior makes intuitive sense.",
+      "link": "https://www.youtube.com/watch?v=8aGhZQkoFbQ"
+    },
+    {
+      "id": "cin_402",
+      "title": "How to Speak So That People Want to Listen",
+      "speaker": "Julian Treasure",
+      "topic": "Communication",
+      "summary": "Covers vocal clarity, pacing, and structure for demos and team standups.",
+      "link": "https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "tl_501",
+      "date": "October 2026",
+      "title": "Intake Kickoff & Orientation",
+      "description": "Met the cohort, set learning goals, and formed our first study circles."
+    },
+    {
+      "id": "tl_502",
+      "date": "November 2026",
+      "title": "Linux & Core Web Foundations",
+      "description": "Built command-line confidence alongside semantic HTML5 and modern CSS layouts."
+    },
+    {
+      "id": "tl_503",
+      "date": "December 2026",
+      "title": "Client-Side Interactivity & Collaboration",
+      "description": "Working with DOM events, LocalStorage state, and team project workflows."
+    }
+  ],
+  "chat": {
+    "general": [
+      {
+        "id": "msg_601",
+        "senderId": "stu_01",
+        "text": "Welcome to our simulated intake chat! Remember messages stay in this browser only.",
+        "time": "10:15 AM"
+      }
+    ],
+    "freelance-talk": [
+      {
+        "id": "msg_602",
+        "senderId": "stu_02",
+        "text": "Looking for someone comfortable with CSS Grid polish for our study matcher.",
+        "time": "11:02 AM"
+      }
+    ],
+    "help-desk": [
+      {
+        "id": "msg_603",
+        "senderId": "stu_04",
+        "text": "Tip: start a local HTTP server before testing fetch() on JSON files.",
+        "time": "11:20 AM"
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Collaboration Hub – ITI Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header id="app-header" class="site-header"></header>
+
+  <main class="main-content container">
+    <div class="section-header">
+      <div>
+        <h1>Freelance Collaboration Hub</h1>
+        <p class="text-muted">Find teammates, match skills, manage simulated requests, and move finished work to Showcase.</p>
+      </div>
+      <button id="open-project-modal-btn" class="btn btn-primary" type="button">+ Add Project</button>
+    </div>
+
+    <div class="notice-banner">
+      <strong>Simulation &amp; Storage Note:</strong> Collaboration requests, accept/reject actions, and project updates are simulated in front-end JS and stored only in this browser's LocalStorage.
+    </div>
+
+    <div class="tabs-row" role="tablist">
+      <button id="tab-all-projects" class="tab-btn active" type="button" role="tab">All Projects</button>
+      <button id="tab-my-projects" class="tab-btn" type="button" role="tab">My Projects Dashboard</button>
+    </div>
+
+    <div class="toolbar">
+      <input id="search-input" type="search" placeholder="Search title, description, or skill..." style="flex: 1 1 220px;" />
+      <select id="status-filter" aria-label="Filter by status" style="width: auto;">
+        <option value="ALL">All Statuses</option>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <select id="type-filter" aria-label="Filter by collaboration type" style="width: auto;">
+        <option value="ALL">All Types</option>
+        <option value="Paid">Paid</option>
+        <option value="Volunteer">Volunteer</option>
+        <option value="To Be Discussed">To Be Discussed</option>
+      </select>
+      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; cursor: pointer;">
+        <input id="skill-match-toggle" type="checkbox" style="width: auto;" />
+        Match My Skills
+      </label>
+    </div>
+
+    <div id="projects-container" class="grid-2"></div>
+  </main>
+
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="section-header">
+        <h2 id="modal-title" style="margin:0;">Post a Freelance Project</h2>
+        <button id="close-project-modal-btn" class="btn btn-secondary btn-small" type="button">Close</button>
+      </div>
+      <form id="add-project-form" class="form-grid" novalidate>
+        <div class="form-field">
+          <label for="proj-title">Project Title *</label>
+          <input id="proj-title" type="text" required placeholder="e.g., Campus Event Landing Page" />
+        </div>
+        <div class="form-field">
+          <label for="proj-desc">Description *</label>
+          <textarea id="proj-desc" rows="3" required placeholder="Describe goals, deliverables, and timeline expectations..."></textarea>
+        </div>
+        <div class="form-field">
+          <label for="proj-skills">Required Skills (comma-separated) *</label>
+          <input id="proj-skills" type="text" required placeholder="HTML5, CSS3, JavaScript, UI/UX" />
+        </div>
+        <div class="grid-2">
+          <div class="form-field">
+            <label for="proj-slots">Team Slots Needed (1–8) *</label>
+            <input id="proj-slots" type="number" min="1" max="8" value="3" required />
+          </div>
+          <div class="form-field">
+            <label for="proj-type">Collaboration Type *</label>
+            <select id="proj-type">
+              <option value="Paid">Paid</option>
+              <option value="Volunteer">Volunteer</option>
+              <option value="To Be Discussed">To Be Discussed</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="proj-deadline">Target Deadline *</label>
+          <input id="proj-deadline" type="datetime-local" required />
+        </div>
+        <p id="proj-form-error" class="text-muted" style="color: var(--accent-primary); margin:0;"></p>
+        <button type="submit" class="btn btn-primary">Publish Project</button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="app-footer" class="site-footer"></footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/freelance.js"></script>
+</body>
+</html>

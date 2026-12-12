@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Template Setup &amp; JSON – ITI Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header id="app-header" class="site-header"></header>
+  <main class="main-content container">
+    <h1>First-Time Setup &amp; Data Backup</h1>
+    <p class="text-muted">Reuse this template for any ITI branch or intake without editing code.</p>
+
+    <div class="grid-2" style="margin-top:1rem;">
+      <form id="setup-config-form" class="card form-grid" novalidate>
+        <h2>Intake &amp; Branding Settings</h2>
+        <div class="form-field">
+          <label for="cfg-branch">Branch Name</label>
+          <input id="cfg-branch" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="cfg-intake">Intake</label>
+          <input id="cfg-intake" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="cfg-motto">Motto</label>
+          <input id="cfg-motto" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="cfg-accent">Accent Color</label>
+          <input id="cfg-accent" type="color" style="height:42px; padding:0.2rem;" />
+        </div>
+        <button type="submit" class="btn btn-primary">Save Intake Settings</button>
+        <p id="setup-status" class="text-muted" style="margin:0;"></p>
+      </form>
+
+      <div class="card form-grid">
+        <h2>JSON Export / Import &amp; Reset</h2>
+        <p class="text-muted" style="margin:0;">
+          Because LocalStorage is per-browser (~5 MB limit) with no backend sync, export JSON to share or back up your data.
+        </p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="export-json-btn" class="btn btn-secondary" type="button">Export JSON Below</button>
+          <button id="import-json-btn" class="btn btn-primary" type="button">Import JSON Below</button>
+          <button id="reset-demo-btn" class="btn btn-secondary" type="button">Reset Demo Data</button>
+        </div>
+        <textarea id="json-io-box" rows="10" placeholder="Exported JSON appears here; paste JSON here to import..."></textarea>
+      </div>
+    </div>
+  </main>
+  <footer id="app-footer" class="site-footer"></footer>
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/setup.js"></script>
+</body>
+</html>
