@@ -77,8 +77,8 @@ function renderSharedChrome(config) {
         </nav>
 
         <div class="nav-actions">
-        <a class="icon-btn" href="${pagesDir}login.html">Account</a>
-          <span class="demo-pill" title="Demo Identity – Not Real Login">
+<a class="icon-btn" href="${pagesDir}students.html" aria-label="Search students"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+<a class="icon-btn" href="${pagesDir}login.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><circle cx="12" cy="12" r="10"/><path d="M6 19c2-5 10-5 12 0"/></svg></a>          <span class="demo-pill" title="Demo Identity – Not Real Login">
             Demo: ${escapeHtml(activeUser.name)} (Not real login)
           </span>
           <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle dark mode">
