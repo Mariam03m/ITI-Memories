@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../assets/images/iti-logo.png" />
   <title>Students – ITI Memories</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
@@ -25,8 +26,8 @@
     </div>
 
     <div class="toolbar">
-      <input id="student-search" type="search" placeholder="Search name, track, or skill..." style="flex:1 1 220px;" />
-      <select id="demo-user-select" aria-label="Select active demo student" style="width:auto;"></select>
+      <input id="student-search" type="search" placeholder="Search name, track, or skill..." class="search-grow" />
+      <select id="demo-user-select" aria-label="Select active demo student" class="auto-width"></select>
     </div>
 
     <div id="students-grid" class="grid-3"></div>
@@ -36,6 +37,7 @@
 
   <script src="../js/storage.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/helpers.js"></script>
   <script src="../js/students.js"></script>
 </body>
 </html>

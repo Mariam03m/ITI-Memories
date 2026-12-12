@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="./assets/images/iti-logo.png" />
   <title>ITI Memories – Learn, Collaborate &amp; Remember</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,12 +17,12 @@
 
   <main class="main-content container">
     <section class="hero-card" aria-labelledby="hero-heading">
-      <span id="hero-badge" class="intake-badge">Loading intake...</span>
+      <span id="hero-badge" class="intake-badge class-ribbon">Loading intake...</span>
       <h1 id="hero-heading">ITI Memories</h1>
       <p id="hero-motto" class="motto-line"></p>
       <p id="hero-subtext" class="text-muted"></p>
       <div id="graduation-countdown" class="countdown-box" aria-live="polite"></div>
-      <div style="margin-top: 1rem; display: flex; gap: 0.65rem; flex-wrap: wrap;">
+      <div class="button-row spaced-top">
         <a class="btn btn-primary" href="./pages/freelance.html">Explore Freelance Hub</a>
         <a class="btn btn-secondary" href="./pages/memories.html">Open Memories Wall</a>
       </div>
@@ -58,6 +59,7 @@
 
   <script src="./js/storage.js"></script>
   <script src="./js/main.js"></script>
+  <script src="./js/helpers.js"></script>
   <script src="./js/home.js"></script>
 </body>
 </html>

@@ -4,8 +4,14 @@
   "branchName": "ITI Assiut Branch",
   "intake": "Intake 46",
   "track": "Client-Side & Software Engineering",
-  "accentColor": "#C85A32",
+  "accentColor": "#BE1E2D",
   "graduationDate": "2027-04-01T18:00:00",
   "defaultTheme": "light",
-  "storageKeyPrefix": "iti_memories_assiut_46_"
+  "organizationName": "Information Technology Institute (ITI)",
+  "organizationUrl": "https://iti.gov.eg/home",
+  "logo": "assets/images/iti-logo.png",
+  "logoWithText": "assets/images/iti-logo-text.png",
+  "storageKeyPrefix": "iti_memories_assiut_46_",
+  "chatChannels": ["general", "freelance-talk", "help-desk"],
+  "simulatedReplyStudentId": "stu_03"
 }

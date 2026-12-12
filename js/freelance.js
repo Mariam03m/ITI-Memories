@@ -1,16 +1,19 @@
 /* ==========================================================================
    ITI Memories - Freelance Collaboration Hub (freelance.js)
+   Flow: post project -> classmates apply -> owner accepts/rejects
+         -> owner marks "Completed" -> project appears in Showcase.
+   All requests are SIMULATED and saved only in this browser.
    ========================================================================== */
 
-function getCountdownText(deadlineIso) {
-  const diff = new Date(deadlineIso).getTime() - Date.now();
-  if (Number.isNaN(diff)) return "No deadline";
-  if (diff <= 0) return "Deadline passed";
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  return `${days}d ${hours}h left`;
+// "5d 3h left" text shown on each project card.
+function getDeadlineText(deadlineIso) {
+  if (Number.isNaN(new Date(deadlineIso).getTime())) return "No deadline";
+  const left = getTimeLeft(deadlineIso);
+  if (!left) return "Deadline passed";
+  return `${left.days}d ${left.hours}h left`;
 }
 
+// Picks the CSS badge colour class for a status.
 function statusBadgeClass(status) {
   if (status === "Open") return "badge-open";
   if (status === "In Progress") return "badge-progress";
@@ -18,239 +21,241 @@ function statusBadgeClass(status) {
 }
 
 bootPage(({ config }) => {
-  let activeTab = "all";
+  /* ---------- 1. State & elements ---------- */
+  let activeTab = "all"; // "all" or "mine"
   const activeUser = getActiveUser(config);
-  const students = readCollection(config, "students");
-  const studentMap = Object.fromEntries(students.map((s) => [s.id, s.name]));
+  const names = buildNameLookup(loadList(config, "students"));
+  const userSkills = activeUser.skills || [];
 
   const container = document.getElementById("projects-container");
   const searchInput = document.getElementById("search-input");
   const statusFilter = document.getElementById("status-filter");
   const typeFilter = document.getElementById("type-filter");
   const matchToggle = document.getElementById("skill-match-toggle");
+  const form = document.getElementById("add-project-form");
 
+  // Default deadline for new projects: 14 days from now (format needed by datetime-local).
   const defaultDeadline = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 16);
   document.getElementById("proj-deadline").value = defaultDeadline;
 
-  function renderProjects() {
-    const projects = readCollection(config, "projects");
-    const query = searchInput.value.trim().toLowerCase();
-    const statusVal = statusFilter.value;
-    const typeVal = typeFilter.value;
-    const onlyMatched = matchToggle.checked;
-    const userSkillsLower = (activeUser.skills || []).map((sk) => sk.toLowerCase());
+  /* ---------- 2. Filtering ---------- */
 
-    const filtered = projects.filter((proj) => {
-      if (activeTab === "mine") {
-        const isOwner = proj.ownerId === activeUser.id;
-        const isAccepted = (proj.acceptedMemberIds || []).includes(activeUser.id);
-        const isPending = (proj.pendingApplicantIds || []).includes(activeUser.id);
-        if (!isOwner && !isAccepted && !isPending) return false;
-      }
+  // Returns true if the project should be visible with the current filters.
+  function passesFilters(proj) {
+    const accepted = proj.acceptedMemberIds || [];
+    const pending = proj.pendingApplicantIds || [];
 
-      if (statusVal !== "ALL" && proj.status !== statusVal) return false;
-      if (typeVal !== "ALL" && proj.collaborationType !== typeVal) return false;
-
-      const matchesSkill = (proj.requiredSkills || []).some((sk) =>
-        userSkillsLower.includes(sk.toLowerCase())
-      );
-      if (onlyMatched && !matchesSkill) return false;
-
-      if (query) {
-        const haystack = `${proj.title} ${proj.description} ${(proj.requiredSkills || []).join(" ")}`.toLowerCase();
-        if (!haystack.includes(query)) return false;
-      }
-
-      return true;
-    });
-
-    if (filtered.length === 0) {
-      container.innerHTML = `<p class="text-muted">No freelance projects match your current filter.</p>`;
-      return;
+    // "My Projects" tab: only projects I own, joined, or applied to.
+    if (activeTab === "mine") {
+      const involved = proj.ownerId === activeUser.id || accepted.includes(activeUser.id) || pending.includes(activeUser.id);
+      if (!involved) return false;
     }
 
-    container.innerHTML = filtered.map((proj) => {
-      const foundCount = (proj.acceptedMemberIds || []).length;
-      const pct = Math.min(100, Math.round((foundCount / Math.max(1, proj.slotsTotal)) * 100));
-      const isOwner = proj.ownerId === activeUser.id;
-      const alreadyApplied = (proj.pendingApplicantIds || []).includes(activeUser.id);
-      const alreadyMember = (proj.acceptedMemberIds || []).includes(activeUser.id);
-      const slotsFull = foundCount >= proj.slotsTotal;
+    if (statusFilter.value !== "ALL" && proj.status !== statusFilter.value) return false;
+    if (typeFilter.value !== "ALL" && proj.collaborationType !== typeFilter.value) return false;
 
-      const skillChips = (proj.requiredSkills || []).map((sk) => {
-        const isMatch = userSkillsLower.includes(sk.toLowerCase());
-        return `<span class="skill-chip ${isMatch ? "matched" : ""}">${escapeHtml(sk)}${isMatch ? " ★" : ""}</span>`;
-      }).join("");
+    if (matchToggle.checked) {
+      const userSkillsLower = userSkills.map((sk) => sk.toLowerCase());
+      const hasMatch = (proj.requiredSkills || []).some((sk) => userSkillsLower.includes(sk.toLowerCase()));
+      if (!hasMatch) return false;
+    }
 
-      const pendingList = (proj.pendingApplicantIds || []).map((appId) => `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.35rem;">
-          <span style="font-size:0.84rem;">Applicant: <strong>${escapeHtml(studentMap[appId] || appId)}</strong></span>
-          <span style="display:flex; gap:0.35rem;">
-            <button class="btn btn-primary btn-small" data-action="accept" data-proj="${proj.id}" data-stu="${appId}">Accept</button>
-            <button class="btn btn-secondary btn-small" data-action="reject" data-proj="${proj.id}" data-stu="${appId}">Reject</button>
-          </span>
-        </div>
-      `).join("");
+    const query = searchInput.value.trim().toLowerCase();
+    if (query) {
+      const searchText = `${proj.title} ${proj.description} ${(proj.requiredSkills || []).join(" ")}`.toLowerCase();
+      if (!searchText.includes(query)) return false;
+    }
 
-      let actionButtons = "";
-      if (isOwner) {
-        actionButtons = `
-          ${proj.status !== "Completed" ? `
-            <button class="btn btn-secondary btn-small" data-action="complete" data-proj="${proj.id}">
-              Complete &amp; Send to Showcase
-            </button>
-          ` : `<span class="text-muted" style="font-size:0.82rem;">In Project Showcase</span>`}
-        `;
-      } else if (alreadyMember) {
-        actionButtons = `<span class="badge badge-open">Accepted Member</span>`;
-      } else if (alreadyApplied) {
-        actionButtons = `<span class="badge badge-progress">Request Pending (Simulated)</span>`;
-      } else {
-        const disabled = proj.status !== "Open" || slotsFull;
-        actionButtons = `
-          <button class="btn btn-primary btn-small" data-action="apply" data-proj="${proj.id}" ${disabled ? "disabled" : ""}>
-            ${slotsFull ? "Slots Full" : "Apply to Collaborate"}
-          </button>
-        `;
-      }
-
-      return `
-        <article class="card">
-          <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-            <div>
-              <span class="badge ${statusBadgeClass(proj.status)}">${escapeHtml(proj.status)}</span>
-              <span class="badge badge-type">${escapeHtml(proj.collaborationType)}</span>
-            </div>
-            <span class="text-muted" style="font-size:0.8rem;">${escapeHtml(getCountdownText(proj.deadline))}</span>
-          </div>
-
-          <h3>${escapeHtml(proj.title)}</h3>
-          <p class="text-muted" style="margin:0;">${escapeHtml(proj.description)}</p>
-          <div style="font-size:0.82rem;" class="text-muted">
-            Posted by <strong>${escapeHtml(studentMap[proj.ownerId] || proj.ownerId)}</strong>
-          </div>
-
-          <div class="skill-list">${skillChips}</div>
-
-          <div>
-            <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:0.25rem;">
-              <strong>${foundCount} of ${proj.slotsTotal} found</strong>
-              <span>${pct}%</span>
-            </div>
-            <div class="slot-bar"><div class="slot-fill" style="width:${pct}%;"></div></div>
-          </div>
-
-          ${isOwner && (proj.pendingApplicantIds || []).length > 0 ? `
-            <div style="border-top:1px solid var(--border-subtle); padding-top:0.5rem;">
-              <strong style="font-size:0.82rem;">Pending Requests:</strong>
-              ${pendingList}
-            </div>
-          ` : ""}
-
-          <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:auto; padding-top:0.35rem;">
-            ${actionButtons}
-          </div>
-        </article>
-      `;
-    }).join("");
+    return true;
   }
 
-  container.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-action]");
+  /* ---------- 3. Card building ---------- */
+
+  // The owner sees Accept / Reject buttons for each pending applicant.
+  function createPendingList(proj) {
+    const pending = proj.pendingApplicantIds || [];
+    if (proj.ownerId !== activeUser.id || pending.length === 0) return "";
+
+    const rows = pending.map((stuId) => `
+      <div class="applicant-row">
+        <span>Applicant: <strong>${escapeHtml(getStudentName(names, stuId))}</strong></span>
+        <span class="button-row">
+          <button class="btn btn-primary btn-small" data-action="accept" data-proj="${proj.id}" data-stu="${stuId}">Accept</button>
+          <button class="btn btn-secondary btn-small" data-action="reject" data-proj="${proj.id}" data-stu="${stuId}">Reject</button>
+        </span>
+      </div>
+    `).join("");
+
+    return `<div class="pending-box"><strong class="small-text">Pending Requests:</strong>${rows}</div>`;
+  }
+
+  // Decides which button/badge to show at the bottom of a card.
+  function createActionArea(proj) {
+    const accepted = proj.acceptedMemberIds || [];
+    const pending = proj.pendingApplicantIds || [];
+
+    if (proj.ownerId === activeUser.id) {
+      if (proj.status === "Completed") {
+        return `<span class="text-muted small-text">In Project Showcase</span>`;
+      }
+      return `<button class="btn btn-secondary btn-small" data-action="complete" data-proj="${proj.id}">Complete &amp; Send to Showcase</button>`;
+    }
+    if (accepted.includes(activeUser.id)) {
+      return `<span class="badge badge-open">Accepted Member</span>`;
+    }
+    if (pending.includes(activeUser.id)) {
+      return `<span class="badge badge-progress">Request Pending (Simulated)</span>`;
+    }
+
+    const slotsFull = accepted.length >= proj.slotsTotal;
+    const disabled = proj.status !== "Open" || slotsFull ? "disabled" : "";
+    const label = slotsFull ? "Slots Full" : "Apply to Collaborate";
+    return `<button class="btn btn-primary btn-small" data-action="apply" data-proj="${proj.id}" ${disabled}>${label}</button>`;
+  }
+
+  function createProjectCard(proj) {
+    const foundCount = (proj.acceptedMemberIds || []).length;
+    const percent = Math.min(100, Math.round((foundCount / Math.max(1, proj.slotsTotal)) * 100));
+
+    return `
+      <article class="card project-card">
+        <div class="card-top-row">
+          <div>
+            <span class="badge ${statusBadgeClass(proj.status)}">${escapeHtml(proj.status)}</span>
+            <span class="badge badge-type ${proj.collaborationType === "Paid" ? "project-type-paid" : ""}">${escapeHtml(proj.collaborationType)}</span>
+          </div>
+          <span class="project-deadline text-muted small-text">
+            <span class="laptop-mark" aria-hidden="true"></span>
+            <span>${escapeHtml(getDeadlineText(proj.deadline))}</span>
+          </span>
+        </div>
+
+        <h3>${escapeHtml(proj.title)}</h3>
+        <p class="text-muted no-margin">${escapeHtml(proj.description)}</p>
+        <div class="text-muted small-text">Posted by <strong>${escapeHtml(getStudentName(names, proj.ownerId))}</strong></div>
+
+        <div class="skill-list">${createSkillChips(proj.requiredSkills, userSkills)}</div>
+
+        <div>
+          <div class="card-top-row small-text">
+            <strong>${foundCount} of ${proj.slotsTotal} found</strong>
+            <span>${percent}%</span>
+          </div>
+          <progress class="slot-progress" max="100" value="${percent}" aria-label="Team slots filled: ${percent}%"></progress>
+        </div>
+
+        ${createPendingList(proj)}
+
+        <div class="card-actions">${createActionArea(proj)}</div>
+      </article>
+    `;
+  }
+
+  /* ---------- 4. Render ---------- */
+  function renderProjects() {
+    const visible = loadList(config, "projects").filter(passesFilters);
+    renderList(container, visible, createProjectCard, "No freelance projects match your current filter.");
+  }
+
+  /* ---------- 5. Card button clicks (one listener for all cards = event delegation) ---------- */
+  container.addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-action]");
     if (!btn) return;
-    const action = btn.getAttribute("data-action");
-    const projId = btn.getAttribute("data-proj");
-    const stuId = btn.getAttribute("data-stu");
-    const projects = readCollection(config, "projects");
-    const proj = projects.find((p) => p.id === projId);
+
+    const action = btn.dataset.action;
+    const stuId = btn.dataset.stu;
+    const projects = loadList(config, "projects");
+    const proj = projects.find((p) => p.id === btn.dataset.proj);
     if (!proj) return;
 
     proj.pendingApplicantIds = proj.pendingApplicantIds || [];
     proj.acceptedMemberIds = proj.acceptedMemberIds || [];
 
     if (action === "apply") {
-      if (!proj.pendingApplicantIds.includes(activeUser.id) && !proj.acceptedMemberIds.includes(activeUser.id)) {
+      if (!proj.pendingApplicantIds.includes(activeUser.id)) {
         proj.pendingApplicantIds.push(activeUser.id);
       }
-    } else if (action === "accept" && stuId) {
+      showToast("Request sent (simulated, saved in this browser).");
+    } else if (action === "accept") {
       proj.pendingApplicantIds = proj.pendingApplicantIds.filter((id) => id !== stuId);
-      if (!proj.acceptedMemberIds.includes(stuId) && proj.acceptedMemberIds.length < proj.slotsTotal) {
+      if (proj.acceptedMemberIds.length < proj.slotsTotal) {
         proj.acceptedMemberIds.push(stuId);
       }
       if (proj.status === "Open") proj.status = "In Progress";
-    } else if (action === "reject" && stuId) {
+      showToast(`${getStudentName(names, stuId)} joined the team.`);
+    } else if (action === "reject") {
       proj.pendingApplicantIds = proj.pendingApplicantIds.filter((id) => id !== stuId);
     } else if (action === "complete") {
       proj.status = "Completed";
+      showToast("Project moved to the Showcase!");
     }
 
-    writeCollection(config, "projects", projects);
+    saveList(config, "projects", projects);
     renderProjects();
   });
 
-  document.getElementById("tab-all-projects").addEventListener("click", (e) => {
-    activeTab = "all";
-    e.target.classList.add("active");
-    document.getElementById("tab-my-projects").classList.remove("active");
+  /* ---------- 6. Tabs & filters ---------- */
+  setupTabs(document.getElementById("project-tabs"), (tab) => {
+    activeTab = tab;
     renderProjects();
   });
 
-  document.getElementById("tab-my-projects").addEventListener("click", (e) => {
-    activeTab = "mine";
-    e.target.classList.add("active");
-    document.getElementById("tab-all-projects").classList.remove("active");
-    renderProjects();
-  });
+  searchInput.addEventListener("input", renderProjects);
+  statusFilter.addEventListener("change", renderProjects);
+  typeFilter.addEventListener("change", renderProjects);
+  matchToggle.addEventListener("change", renderProjects);
 
-  [searchInput, statusFilter, typeFilter, matchToggle].forEach((el) => {
-    el.addEventListener("input", renderProjects);
-    el.addEventListener("change", renderProjects);
-  });
+  /* ---------- 7. Add-project modal & form ---------- */
+  setupModal("project-modal", "open-project-modal-btn", "close-project-modal-btn");
 
-  const modal = document.getElementById("project-modal");
-  document.getElementById("open-project-modal-btn").addEventListener("click", () => modal.classList.add("open"));
-  document.getElementById("close-project-modal-btn").addEventListener("click", () => modal.classList.remove("open"));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  document.getElementById("add-project-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const errEl = document.getElementById("proj-form-error");
-    const title = document.getElementById("proj-title").value.trim();
-    const description = document.getElementById("proj-desc").value.trim();
-    const skillsRaw = document.getElementById("proj-skills").value.trim();
-    const slotsTotal = Number.parseInt(document.getElementById("proj-slots").value, 10);
-    const collaborationType = document.getElementById("proj-type").value;
-    const deadline = document.getElementById("proj-deadline").value;
+    const title = getValue("proj-title");
+    const description = getValue("proj-desc");
+    const skills = splitCommaList(getValue("proj-skills"));
+    const slotsTotal = Number(getValue("proj-slots"));
 
-    const skills = skillsRaw.split(",").map((s) => s.trim()).filter(Boolean);
-    if (title.length < 3 || description.length < 10 || skills.length === 0 || Number.isNaN(slotsTotal) || slotsTotal < 1) {
-      errEl.textContent = "Please fill a title (3+ chars), description (10+ chars), at least 1 skill, and valid slots.";
+    // Validation: first problem found is shown to the user.
+    let error = validateFields([
+      { value: title, min: 3, label: "Title" },
+      { value: description, min: 10, label: "Description" }
+    ]);
+    if (!error && skills.length === 0) error = "Please add at least one skill.";
+    if (!error && (!Number.isInteger(slotsTotal) || slotsTotal < 1 || slotsTotal > 8)) error = "Team slots must be between 1 and 8.";
+
+    if (error) {
+      showFormError("proj-form-error", error);
       return;
     }
 
-    const projects = readCollection(config, "projects");
+    const projects = loadList(config, "projects");
     projects.unshift({
-      id: `proj_${Date.now()}`,
+      id: createId("proj"),
       title,
       description,
       ownerId: activeUser.id,
       requiredSkills: skills,
       slotsTotal,
-      acceptedMemberIds: [activeUser.id],
+      acceptedMemberIds: [activeUser.id], // the owner is the first team member
       pendingApplicantIds: [],
-      collaborationType,
+      collaborationType: getValue("proj-type"),
       status: "Open",
-      deadline: deadline || new Date(Date.now() + 7 * 86400000).toISOString(),
+      deadline: getValue("proj-deadline") || defaultDeadline,
       repoUrl: "",
       liveUrl: ""
     });
 
-    writeCollection(config, "projects", projects);
-    e.target.reset();
-    document.getElementById("proj-deadline").value = defaultDeadline;
-    errEl.textContent = "";
-    modal.classList.remove("open");
-    renderProjects();
+    if (saveList(config, "projects", projects)) {
+      form.reset();
+      document.getElementById("proj-deadline").value = defaultDeadline;
+      showFormError("proj-form-error", "");
+      closeModal("project-modal");
+      showToast("Project published!");
+      renderProjects();
+    }
   });
 
+  /* ---------- 8. First render ---------- */
   renderProjects();
 });

@@ -5,9 +5,16 @@
       "name": "Nourhan El-Sayed",
       "track": "Client-Side & UI Development",
       "birthDate": "12-12",
-      "bio": "Focuses on accessible layouts, semantic HTML, and vanilla JS state.",
-      "skills": ["HTML5", "CSS3", "JavaScript", "UI/UX", "Git"],
+      "bio": "Loves accessible layouts, semantic HTML and tidy vanilla JS state.",
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "UI/UX",
+        "Git"
+      ],
       "completedProjects": 2,
+      "quote": "Ship it, then polish it.",
       "github": "https://github.com",
       "linkedin": "https://linkedin.com"
     },
@@ -16,9 +23,16 @@
       "name": "Karim Mansour",
       "track": "Full-Stack & Web Systems",
       "birthDate": "03-19",
-      "bio": "Enjoys clean architecture, REST APIs, and technical documentation.",
-      "skills": ["JavaScript", "HTML5", "Git", "SQL", "Testing"],
+      "bio": "Enjoys clean architecture, REST APIs and writing clear docs.",
+      "skills": [
+        "JavaScript",
+        "HTML5",
+        "Git",
+        "SQL",
+        "Testing"
+      ],
       "completedProjects": 1,
+      "quote": "Read the error message first.",
       "github": "https://github.com",
       "linkedin": "https://linkedin.com"
     },
@@ -27,9 +41,16 @@
       "name": "Salma Abdel-Rahman",
       "track": "UI/UX & Frontend Craft",
       "birthDate": "07-08",
-      "bio": "Designs editorial grids, micro-interactions, and responsive prototypes.",
-      "skills": ["CSS3", "UI/UX", "HTML5", "Accessibility"],
+      "bio": "Designs editorial grids, micro-interactions and responsive prototypes.",
+      "skills": [
+        "CSS3",
+        "UI/UX",
+        "HTML5",
+        "Accessibility",
+        "Figma"
+      ],
       "completedProjects": 3,
+      "quote": "Whitespace is a feature.",
       "github": "https://github.com",
       "linkedin": "https://linkedin.com"
     },
@@ -38,9 +59,186 @@
       "name": "Youssef Hassan",
       "track": "Embedded & Systems Engineering",
       "birthDate": "12-20",
-      "bio": "Bridges hardware reliability, Linux tooling, and structured C/JS logic.",
-      "skills": ["Linux", "Git", "JavaScript", "Problem Solving"],
+      "bio": "Bridges Linux tooling, shell scripts and structured JS logic.",
+      "skills": [
+        "Linux",
+        "Git",
+        "JavaScript",
+        "Problem Solving"
+      ],
       "completedProjects": 1,
+      "quote": "There is always a terminal command for that.",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_05",
+      "name": "Mariam Fathy",
+      "track": "Client-Side & UI Development",
+      "birthDate": "01-27",
+      "bio": "Turns Figma frames into pixel-perfect, responsive pages.",
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "Flexbox",
+        "Grid",
+        "Figma"
+      ],
+      "completedProjects": 2,
+      "quote": "Mobile first, always.",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_06",
+      "name": "Omar Gamal",
+      "track": "Full-Stack & Web Systems",
+      "birthDate": "05-14",
+      "bio": "Fetch API fan who loves mocking JSON data for quick demos.",
+      "skills": [
+        "JavaScript",
+        "Fetch API",
+        "JSON",
+        "Git"
+      ],
+      "completedProjects": 1,
+      "quote": "console.log is my best friend.",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_07",
+      "name": "Aya Mahmoud",
+      "track": "UI/UX & Frontend Craft",
+      "birthDate": "09-02",
+      "bio": "User research, wireframes and friendly empty states.",
+      "skills": [
+        "UI/UX",
+        "Figma",
+        "Accessibility",
+        "CSS3"
+      ],
+      "completedProjects": 2,
+      "quote": "Design for the tired user at 2 AM.",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_08",
+      "name": "Mostafa Ibrahim",
+      "track": "Client-Side & UI Development",
+      "birthDate": "11-30",
+      "bio": "DOM manipulation and event delegation enthusiast.",
+      "skills": [
+        "JavaScript",
+        "DOM",
+        "HTML5",
+        "LocalStorage"
+      ],
+      "completedProjects": 1,
+      "quote": "One listener to rule them all.",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_09",
+      "name": "Habiba Tarek",
+      "track": "Client-Side & UI Development",
+      "birthDate": "02-11",
+      "bio": "Writes the README nobody else wants to write — beautifully.",
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "Git",
+        "Technical Writing"
+      ],
+      "completedProjects": 2,
+      "quote": "If it isn't documented, it doesn't exist.",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_10",
+      "name": "Ahmed Samir",
+      "track": "Full-Stack & Web Systems",
+      "birthDate": "06-23",
+      "bio": "Debugs with patience and a big cup of tea.",
+      "skills": [
+        "JavaScript",
+        "SQL",
+        "Git",
+        "Testing"
+      ],
+      "completedProjects": 0,
+      "quote": "Works on my machine… let me check yours.",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_11",
+      "name": "Rana Khaled",
+      "track": "UI/UX & Frontend Craft",
+      "birthDate": "04-05",
+      "bio": "Color palettes, typography pairings and CSS animations.",
+      "skills": [
+        "CSS3",
+        "Animations",
+        "UI/UX",
+        "HTML5"
+      ],
+      "completedProjects": 1,
+      "quote": "Ease-in-out makes everything better.",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_12",
+      "name": "Mahmoud Adel",
+      "track": "Embedded & Systems Engineering",
+      "birthDate": "10-17",
+      "bio": "Linux admin by day, JavaScript tinkerer by night.",
+      "skills": [
+        "Linux",
+        "Bash",
+        "JavaScript",
+        "Git"
+      ],
+      "completedProjects": 1,
+      "quote": "sudo make me a sandwich.",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_13",
+      "name": "Dina Ashraf",
+      "track": "Client-Side & UI Development",
+      "birthDate": "08-29",
+      "bio": "Array methods wizard: map, filter, reduce — in that order.",
+      "skills": [
+        "JavaScript",
+        "Array Methods",
+        "JSON",
+        "CSS3"
+      ],
+      "completedProjects": 2,
+      "quote": "filter first, map later.",
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    },
+    {
+      "id": "stu_14",
+      "name": "Hassan Mohamed",
+      "track": "Full-Stack & Web Systems",
+      "birthDate": "12-25",
+      "bio": "Team lead energy; keeps the Trello board honest.",
+      "skills": [
+        "Git",
+        "Agile",
+        "JavaScript",
+        "Communication"
+      ],
+      "completedProjects": 1,
+      "quote": "Done is better than perfect.",
       "github": "https://github.com",
       "linkedin": "https://linkedin.com"
     }
@@ -49,12 +247,22 @@
     {
       "id": "proj_101",
       "title": "Assiut Book Nook Catalog",
-      "description": "Responsive storefront catalog with live keyword search, skill-matched UI polish, and reading-list filtering.",
+      "description": "Responsive storefront catalog for a local bookshop with live search and reading-list filters.",
       "ownerId": "stu_01",
-      "requiredSkills": ["HTML5", "CSS3", "JavaScript", "UI/UX"],
+      "requiredSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "UI/UX"
+      ],
       "slotsTotal": 4,
-      "acceptedMemberIds": ["stu_01", "stu_03"],
-      "pendingApplicantIds": ["stu_02"],
+      "acceptedMemberIds": [
+        "stu_01",
+        "stu_03"
+      ],
+      "pendingApplicantIds": [
+        "stu_02"
+      ],
       "collaborationType": "Paid",
       "status": "Open",
       "deadline": "2026-12-28T23:59:00",
@@ -63,68 +271,338 @@
     },
     {
       "id": "proj_102",
-      "title": "Intake Study Buddy Matcher",
-      "description": "Peer study-group board where students pair up for labs, code reviews, and interview prep.",
-      "ownerId": "stu_02",
-      "requiredSkills": ["JavaScript", "Git", "Accessibility"],
+      "title": "Clinic Appointment Landing Page",
+      "description": "One-page site for a dental clinic: services grid, FAQ accordion and a WhatsApp booking button.",
+      "ownerId": "stu_05",
+      "requiredSkills": [
+        "HTML5",
+        "CSS3",
+        "Flexbox"
+      ],
       "slotsTotal": 3,
-      "acceptedMemberIds": ["stu_02"],
-      "pendingApplicantIds": ["stu_01"],
-      "collaborationType": "Volunteer",
+      "acceptedMemberIds": [
+        "stu_05"
+      ],
+      "pendingApplicantIds": [
+        "stu_11",
+        "stu_09"
+      ],
+      "collaborationType": "Paid",
       "status": "Open",
-      "deadline": "2027-01-10T18:00:00",
+      "deadline": "2027-01-05T18:00:00",
       "repoUrl": "",
       "liveUrl": ""
     },
     {
       "id": "proj_103",
-      "title": "Lab Equipment Check-In Board",
-      "description": "Clear status board for tracking shared lab kits and session notes across study teams.",
-      "ownerId": "stu_04",
-      "requiredSkills": ["HTML5", "CSS3", "Linux"],
-      "slotsTotal": 3,
-      "acceptedMemberIds": ["stu_04", "stu_01", "stu_03"],
+      "title": "Charity Food-Drive Tracker",
+      "description": "Volunteer dashboard that tracks donated boxes per district using LocalStorage and simple charts made with CSS bars.",
+      "ownerId": "stu_08",
+      "requiredSkills": [
+        "JavaScript",
+        "DOM",
+        "LocalStorage"
+      ],
+      "slotsTotal": 4,
+      "acceptedMemberIds": [
+        "stu_08",
+        "stu_13"
+      ],
       "pendingApplicantIds": [],
+      "collaborationType": "Volunteer",
+      "status": "Open",
+      "deadline": "2027-01-15T23:59:00",
+      "repoUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "proj_104",
+      "title": "Coffee Shop Menu (QR)",
+      "description": "Mobile-first digital menu loaded from a JSON file, with category tabs and dark mode.",
+      "ownerId": "stu_06",
+      "requiredSkills": [
+        "JavaScript",
+        "Fetch API",
+        "JSON",
+        "CSS3"
+      ],
+      "slotsTotal": 3,
+      "acceptedMemberIds": [
+        "stu_06",
+        "stu_01",
+        "stu_13"
+      ],
+      "pendingApplicantIds": [],
+      "collaborationType": "Paid",
+      "status": "In Progress",
+      "deadline": "2026-12-22T20:00:00",
+      "repoUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "proj_105",
+      "title": "Gym Class Scheduler",
+      "description": "Weekly timetable with filters by coach and level; bookings stored per browser.",
+      "ownerId": "stu_14",
+      "requiredSkills": [
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Git"
+      ],
+      "slotsTotal": 5,
+      "acceptedMemberIds": [
+        "stu_14",
+        "stu_10",
+        "stu_02"
+      ],
+      "pendingApplicantIds": [
+        "stu_04"
+      ],
       "collaborationType": "To Be Discussed",
+      "status": "In Progress",
+      "deadline": "2027-01-20T23:59:00",
+      "repoUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "proj_106",
+      "title": "Portfolio Template for Designers",
+      "description": "Reusable portfolio template with Polaroid gallery, case-study pages and contact form validation.",
+      "ownerId": "stu_03",
+      "requiredSkills": [
+        "HTML5",
+        "CSS3",
+        "UI/UX",
+        "Accessibility"
+      ],
+      "slotsTotal": 3,
+      "acceptedMemberIds": [
+        "stu_03",
+        "stu_07",
+        "stu_11"
+      ],
+      "pendingApplicantIds": [],
+      "collaborationType": "Volunteer",
       "status": "Completed",
-      "deadline": "2026-11-15T12:00:00",
+      "deadline": "2026-11-30T23:59:00",
       "repoUrl": "https://github.com",
-      "liveUrl": "https://example.com"
+      "liveUrl": "https://pages.github.com"
+    },
+    {
+      "id": "proj_107",
+      "title": "Weather Mini-App",
+      "description": "Fetches live weather from a public API and shows a 5-day forecast with friendly icons.",
+      "ownerId": "stu_13",
+      "requiredSkills": [
+        "JavaScript",
+        "Fetch API",
+        "JSON"
+      ],
+      "slotsTotal": 2,
+      "acceptedMemberIds": [
+        "stu_13",
+        "stu_06"
+      ],
+      "pendingApplicantIds": [],
+      "collaborationType": "Volunteer",
+      "status": "Completed",
+      "deadline": "2026-11-20T23:59:00",
+      "repoUrl": "https://github.com",
+      "liveUrl": "https://pages.github.com"
+    },
+    {
+      "id": "proj_108",
+      "title": "Upper Egypt Tourism Guide",
+      "description": "Multi-page guide to Assiut, Luxor and Aswan landmarks with an image gallery and map links.",
+      "ownerId": "stu_09",
+      "requiredSkills": [
+        "HTML5",
+        "CSS3",
+        "Grid",
+        "Technical Writing"
+      ],
+      "slotsTotal": 4,
+      "acceptedMemberIds": [
+        "stu_09",
+        "stu_05",
+        "stu_12",
+        "stu_07"
+      ],
+      "pendingApplicantIds": [],
+      "collaborationType": "Paid",
+      "status": "Completed",
+      "deadline": "2026-12-05T23:59:00",
+      "repoUrl": "https://github.com",
+      "liveUrl": "https://pages.github.com"
+    },
+    {
+      "id": "proj_109",
+      "title": "Linux Cheat-Sheet Website",
+      "description": "Searchable cheat sheet of Linux commands from our first month, with copy-to-clipboard buttons.",
+      "ownerId": "stu_12",
+      "requiredSkills": [
+        "Linux",
+        "JavaScript",
+        "HTML5"
+      ],
+      "slotsTotal": 3,
+      "acceptedMemberIds": [
+        "stu_12"
+      ],
+      "pendingApplicantIds": [
+        "stu_04"
+      ],
+      "collaborationType": "Volunteer",
+      "status": "Open",
+      "deadline": "2027-01-10T23:59:00",
+      "repoUrl": "",
+      "liveUrl": ""
     }
   ],
   "memories": [
     {
       "id": "mem_201",
-      "title": "First Linux Terminal Lab",
-      "caption": "Navigating directories, permissions, and shell commands until everything clicked together.",
-      "category": "Labs & Coding",
-      "authorId": "stu_04",
-      "date": "2026-11-10",
+      "title": "Orientation Day",
+      "caption": "Name tags, nervous smiles and the first group photo in front of the branch.",
+      "category": "Events",
+      "authorId": "stu_14",
+      "date": "2026-10-04",
       "imageUrl": "",
       "cardColor": "#EADBC8",
-      "likes": 12
+      "likes": 31
     },
     {
       "id": "mem_202",
-      "title": "CSS Grid Breakthrough",
-      "caption": "Finally replacing nested float hacks with clean grid tracks and responsive breakpoints.",
-      "category": "Labs & Coding",
-      "authorId": "stu_01",
-      "date": "2026-11-26",
+      "title": "First Linux Lab",
+      "caption": "Everyone typed rm -rf on the wrong folder at least once. Lesson learned!",
+      "category": "Funny Moments",
+      "authorId": "stu_12",
+      "date": "2026-10-12",
       "imageUrl": "",
       "cardColor": "#E7D3CD",
-      "likes": 19
+      "likes": 24
     },
     {
       "id": "mem_203",
-      "title": "Afternoon Tea & Code Review",
-      "caption": "Comparing notes after a morning sprint and laughing over edge-case bugs.",
+      "title": "CSS Grid Breakthrough",
+      "caption": "Finally replacing nested float hacks with clean grid tracks.",
+      "category": "Labs & Coding",
+      "authorId": "stu_01",
+      "date": "2026-10-26",
+      "imageUrl": "",
+      "cardColor": "#DCE5DC",
+      "likes": 19
+    },
+    {
+      "id": "mem_204",
+      "title": "Flexbox Froggy Tournament",
+      "caption": "Who finishes all 24 levels first? Mariam did — in 11 minutes.",
+      "category": "Labs & Coding",
+      "authorId": "stu_05",
+      "date": "2026-10-29",
+      "imageUrl": "",
+      "cardColor": "#EADBC8",
+      "likes": 22
+    },
+    {
+      "id": "mem_205",
+      "title": "Coffee Machine Broke",
+      "caption": "Day 3 of no coffee. Productivity down 40%, jokes up 300%.",
+      "category": "Funny Moments",
+      "authorId": "stu_10",
+      "date": "2026-11-03",
+      "imageUrl": "",
+      "cardColor": "#E7D3CD",
+      "likes": 37
+    },
+    {
+      "id": "mem_206",
+      "title": "First JavaScript Exam",
+      "caption": "Closures, hoisting and a very quiet room. We survived together.",
+      "category": "Labs & Coding",
+      "authorId": "stu_13",
+      "date": "2026-11-12",
+      "imageUrl": "",
+      "cardColor": "#DCE5DC",
+      "likes": 18
+    },
+    {
+      "id": "mem_207",
+      "title": "Soft Skills Workshop",
+      "caption": "Practised elevator pitches and mock interviews in pairs.",
       "category": "Events",
+      "authorId": "stu_07",
+      "date": "2026-11-18",
+      "imageUrl": "",
+      "cardColor": "#EADBC8",
+      "likes": 15
+    },
+    {
+      "id": "mem_208",
+      "title": "Midnight Bug Hunt",
+      "caption": "The missing semicolon was hiding in a JSON file the whole time.",
+      "category": "Funny Moments",
+      "authorId": "stu_08",
+      "date": "2026-11-21",
+      "imageUrl": "",
+      "cardColor": "#E7D3CD",
+      "likes": 28
+    },
+    {
+      "id": "mem_209",
+      "title": "Mini Hackathon",
+      "caption": "Six teams, five hours, one very proud winning weather app.",
+      "category": "Events",
+      "authorId": "stu_06",
+      "date": "2026-11-28",
+      "imageUrl": "",
+      "cardColor": "#DCE5DC",
+      "likes": 34
+    },
+    {
+      "id": "mem_210",
+      "title": "Afternoon Tea & Code Review",
+      "caption": "Comparing notes after a morning sprint and laughing over edge cases.",
+      "category": "Labs & Coding",
       "authorId": "stu_03",
       "date": "2026-12-03",
       "imageUrl": "",
-      "cardColor": "#EFE5D5",
+      "cardColor": "#EADBC8",
       "likes": 15
+    },
+    {
+      "id": "mem_211",
+      "title": "Birthday Cake in Lab 2",
+      "caption": "Surprise cake for Nourhan — the projector showed a countdown.",
+      "category": "Events",
+      "authorId": "stu_09",
+      "date": "2026-12-12",
+      "imageUrl": "",
+      "cardColor": "#E7D3CD",
+      "likes": 26
+    },
+    {
+      "id": "mem_212",
+      "title": "Fetch API Aha Moment",
+      "caption": "Real data on the screen for the first time. Everyone cheered.",
+      "category": "Labs & Coding",
+      "authorId": "stu_02",
+      "date": "2026-12-08",
+      "imageUrl": "",
+      "cardColor": "#DCE5DC",
+      "likes": 17
+    },
+    {
+      "id": "mem_213",
+      "title": "Future Graduation Photo",
+      "caption": "Placeholder Polaroid for our graduation day. See you there!",
+      "category": "Graduation",
+      "authorId": "stu_14",
+      "date": "2026-12-10",
+      "imageUrl": "",
+      "cardColor": "#EADBC8",
+      "likes": 40
     }
   ],
   "books": [
@@ -134,7 +612,7 @@
       "author": "Marijn Haverbeke",
       "category": "JavaScript",
       "rating": 5,
-      "review": "Strong exercises on closures, data structures, and browser events.",
+      "review": "Great exercises on functions, data structures and the browser.",
       "recommendedBy": "stu_01"
     },
     {
@@ -143,8 +621,62 @@
       "author": "Steve Krug",
       "category": "UX & Design",
       "rating": 5,
-      "review": "Practical rules for clear navigation, labels, and scannable pages.",
+      "review": "Practical rules for clear navigation and scannable pages.",
       "recommendedBy": "stu_03"
+    },
+    {
+      "id": "bk_303",
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "category": "Craft",
+      "rating": 4,
+      "review": "Changed how I name variables and split functions.",
+      "recommendedBy": "stu_02"
+    },
+    {
+      "id": "bk_304",
+      "title": "You Don't Know JS Yet",
+      "author": "Kyle Simpson",
+      "category": "JavaScript",
+      "rating": 5,
+      "review": "Finally understood scope and closures properly.",
+      "recommendedBy": "stu_13"
+    },
+    {
+      "id": "bk_305",
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "category": "Soft Skills",
+      "rating": 5,
+      "review": "Small daily coding habits beat weekend marathons.",
+      "recommendedBy": "stu_14"
+    },
+    {
+      "id": "bk_306",
+      "title": "Refactoring UI",
+      "author": "Adam Wathan & Steve Schoger",
+      "category": "UX & Design",
+      "rating": 4,
+      "review": "Quick visual wins for developers who aren't designers.",
+      "recommendedBy": "stu_11"
+    },
+    {
+      "id": "bk_307",
+      "title": "The Pragmatic Programmer",
+      "author": "Andrew Hunt & David Thomas",
+      "category": "Craft",
+      "rating": 5,
+      "review": "Timeless advice: DRY, tracer bullets and owning your career.",
+      "recommendedBy": "stu_09"
+    },
+    {
+      "id": "bk_308",
+      "title": "Deep Work",
+      "author": "Cal Newport",
+      "category": "Soft Skills",
+      "rating": 4,
+      "review": "How to focus for long study sessions without your phone.",
+      "recommendedBy": "stu_07"
     }
   ],
   "cinema": [
@@ -153,7 +685,7 @@
       "title": "What the Heck Is the Event Loop Anyway?",
       "speaker": "Philip Roberts",
       "topic": "JavaScript Runtime",
-      "summary": "Visualizes call stack, task queue, and rendering ticks so async behavior makes intuitive sense.",
+      "summary": "Visualises the call stack and task queue so async code makes sense.",
       "link": "https://www.youtube.com/watch?v=8aGhZQkoFbQ"
     },
     {
@@ -161,54 +693,192 @@
       "title": "How to Speak So That People Want to Listen",
       "speaker": "Julian Treasure",
       "topic": "Communication",
-      "summary": "Covers vocal clarity, pacing, and structure for demos and team standups.",
+      "summary": "Voice, pacing and structure for demos and stand-ups.",
       "link": "https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen"
+    },
+    {
+      "id": "cin_403",
+      "title": "Your Body Language May Shape Who You Are",
+      "speaker": "Amy Cuddy",
+      "topic": "Confidence",
+      "summary": "Useful before interviews and project presentations.",
+      "link": "https://www.ted.com/talks/amy_cuddy_your_body_language_may_shape_who_you_are"
+    },
+    {
+      "id": "cin_404",
+      "title": "Inside the Mind of a Master Procrastinator",
+      "speaker": "Tim Urban",
+      "topic": "Time Management",
+      "summary": "A funny look at deadlines — very relatable before project week.",
+      "link": "https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator"
+    },
+    {
+      "id": "cin_405",
+      "title": "Grit: The Power of Passion and Perseverance",
+      "speaker": "Angela Lee Duckworth",
+      "topic": "Mindset",
+      "summary": "Why sticking with hard problems matters more than talent.",
+      "link": "https://www.ted.com/talks/angela_lee_duckworth_grit_the_power_of_passion_and_perseverance"
+    },
+    {
+      "id": "cin_406",
+      "title": "How Great Leaders Inspire Action",
+      "speaker": "Simon Sinek",
+      "topic": "Leadership",
+      "summary": "Start with why — great for pitching freelance projects.",
+      "link": "https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
+    },
+    {
+      "id": "cin_407",
+      "title": "The Power of Vulnerability",
+      "speaker": "Brené Brown",
+      "topic": "Teamwork",
+      "summary": "Asking for help is a strength in any dev team.",
+      "link": "https://www.ted.com/talks/brene_brown_the_power_of_vulnerability"
     }
   ],
   "timeline": [
     {
       "id": "tl_501",
-      "date": "October 2026",
-      "title": "Intake Kickoff & Orientation",
-      "description": "Met the cohort, set learning goals, and formed our first study circles."
+      "date": "2026-10-04",
+      "title": "Orientation Day",
+      "description": "Met the cohort, set learning goals and formed study circles."
     },
     {
       "id": "tl_502",
-      "date": "November 2026",
-      "title": "Linux & Core Web Foundations",
-      "description": "Built command-line confidence alongside semantic HTML5 and modern CSS layouts."
+      "date": "2026-10-11",
+      "title": "Linux Fundamentals",
+      "description": "Terminal basics, file permissions and our first shell scripts."
     },
     {
       "id": "tl_503",
-      "date": "December 2026",
-      "title": "Client-Side Interactivity & Collaboration",
-      "description": "Working with DOM events, LocalStorage state, and team project workflows."
+      "date": "2026-10-20",
+      "title": "HTML5 & Semantic Markup",
+      "description": "Forms, accessibility and meaningful page structure."
+    },
+    {
+      "id": "tl_504",
+      "date": "2026-10-27",
+      "title": "CSS3, Flexbox & Grid",
+      "description": "Responsive layouts, variables and the famous Flexbox Froggy race."
+    },
+    {
+      "id": "tl_505",
+      "date": "2026-11-08",
+      "title": "JavaScript ES6",
+      "description": "Variables, functions, arrow functions, arrays and objects."
+    },
+    {
+      "id": "tl_506",
+      "date": "2026-11-19",
+      "title": "DOM & Events",
+      "description": "Event delegation, forms and dynamic rendering with template strings."
+    },
+    {
+      "id": "tl_507",
+      "date": "2026-11-28",
+      "title": "Mini Hackathon",
+      "description": "Five-hour team challenge — first taste of real collaboration."
+    },
+    {
+      "id": "tl_508",
+      "date": "2026-12-06",
+      "title": "LocalStorage, JSON & Fetch",
+      "description": "Saving data in the browser and loading real data from APIs."
+    },
+    {
+      "id": "tl_509",
+      "date": "2027-01-15",
+      "title": "Client-Side Final Project (upcoming)",
+      "description": "Team project built with HTML, CSS and vanilla JS only."
+    },
+    {
+      "id": "tl_510",
+      "date": "2027-04-01",
+      "title": "Graduation Day (upcoming)",
+      "description": "Certificates, family photos and one last Polaroid wall."
     }
   ],
   "chat": {
     "general": [
       {
-        "id": "msg_601",
-        "senderId": "stu_01",
-        "text": "Welcome to our simulated intake chat! Remember messages stay in this browser only.",
-        "time": "10:15 AM"
+        "id": "msg_1",
+        "senderId": "stu_14",
+        "text": "Good morning everyone! Lab starts at 9:30 today.",
+        "time": "08:45 AM"
+      },
+      {
+        "id": "msg_2",
+        "senderId": "stu_05",
+        "text": "Can someone share yesterday's Flexbox slides?",
+        "time": "08:52 AM"
+      },
+      {
+        "id": "msg_3",
+        "senderId": "stu_09",
+        "text": "Uploaded them to our shared drive 📂",
+        "time": "08:55 AM"
+      },
+      {
+        "id": "msg_4",
+        "senderId": "stu_10",
+        "text": "Who's bringing the coffee? ☕",
+        "time": "09:02 AM"
       }
     ],
     "freelance-talk": [
       {
-        "id": "msg_602",
-        "senderId": "stu_02",
-        "text": "Looking for someone comfortable with CSS Grid polish for our study matcher.",
-        "time": "11:02 AM"
+        "id": "msg_5",
+        "senderId": "stu_01",
+        "text": "Book Nook still needs 2 people — UI/UX skills welcome!",
+        "time": "11:10 AM"
+      },
+      {
+        "id": "msg_6",
+        "senderId": "stu_06",
+        "text": "Coffee menu project is in progress, demo on Sunday.",
+        "time": "11:24 AM"
+      },
+      {
+        "id": "msg_7",
+        "senderId": "stu_12",
+        "text": "Anyone interested in the Linux cheat-sheet site? Volunteer, good for portfolio.",
+        "time": "12:03 PM"
       }
     ],
     "help-desk": [
       {
-        "id": "msg_603",
-        "senderId": "stu_04",
-        "text": "Tip: start a local HTTP server before testing fetch() on JSON files.",
-        "time": "11:20 AM"
+        "id": "msg_8",
+        "senderId": "stu_08",
+        "text": "Why does my click listener fire twice?",
+        "time": "02:15 PM"
+      },
+      {
+        "id": "msg_9",
+        "senderId": "stu_13",
+        "text": "You probably added it inside render(). Add it once outside.",
+        "time": "02:18 PM"
+      },
+      {
+        "id": "msg_10",
+        "senderId": "stu_08",
+        "text": "That was it, thanks Dina!",
+        "time": "02:20 PM"
       }
     ]
-  }
+  },
+  "wishes": [
+    {
+      "id": "wish_1",
+      "from": "Salma Abdel-Rahman",
+      "to": "Nourhan El-Sayed",
+      "text": "Happy birthday! May your CSS always center on the first try 🎂"
+    },
+    {
+      "id": "wish_2",
+      "from": "Hassan Mohamed",
+      "to": "Nourhan El-Sayed",
+      "text": "Wishing you a year full of merged pull requests!"
+    }
+  ]
 }

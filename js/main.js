@@ -43,8 +43,12 @@ function renderSharedChrome(config) {
     headerEl.innerHTML = `
       <div class="container nav-inner">
         <a class="brand-link" href="${root}index.html">
-          <span class="brand-title">${escapeHtml(config.appName)}</span>
-          <span class="brand-meta">${escapeHtml(config.branchName)} • ${escapeHtml(config.intake)}</span>
+          <!-- ITI logo: path comes from config.json, "root" fixes it for /pages/ -->
+          <img class="brand-logo" src="${root}${escapeHtml(config.logo || "assets/images/iti-logo.png")}" alt="ITI logo" />
+          <span class="brand-text">
+            <span class="brand-title">${escapeHtml(config.appName)}</span>
+            <span class="brand-meta">${escapeHtml(config.branchName)} • ${escapeHtml(config.intake)}</span>
+          </span>
         </a>
 
         <button
@@ -100,7 +104,11 @@ function renderSharedChrome(config) {
           </div>
           <div>
             <strong>${escapeHtml(config.branchName)} — ${escapeHtml(config.intake)}</strong>
-            <p class="text-muted">Reusable template powered by config.json &amp; vanilla JS.</p>
+            <p class="text-muted">
+              A student yearbook project from
+              <a href="${escapeHtml(config.organizationUrl || "https://iti.gov.eg/home")}" target="_blank" rel="noopener noreferrer">${escapeHtml(config.organizationName || "Information Technology Institute (ITI)")}</a>.
+              Not an official ITI website.
+            </p>
           </div>
           <div>
             <strong>Browser Storage Notice</strong>
@@ -159,4 +167,5 @@ async function bootPage(pageInitCallback) {
   if (typeof pageInitCallback === "function") {
     pageInitCallback(appState);
   }
+  setupScrollReveal();
 }

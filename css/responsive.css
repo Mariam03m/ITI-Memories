@@ -61,4 +61,24 @@
   .hero-card {
     padding: var(--space-md);
   }
+
+  .timeline-list {
+    padding-left: 1.5rem;
+  }
+
+  .timeline-list::before {
+    left: 0.4rem;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(even) {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .timeline-item::before,
+  .timeline-item:nth-child(even)::before {
+    right: auto;
+    left: -1.5rem;
+  }
 }

@@ -10,9 +10,16 @@
   --text-muted: #6b5b53;
   --border-subtle: #e2d9cc;
 
-  --accent-primary: #c85a32;
-  --accent-hover: #a64623;
-  --accent-soft: rgba(200, 90, 50, 0.12);
+  /* ITI crimson (from the official ITI logo). config.json "accentColor"
+     overrides --accent-primary; hover & soft tints are derived from it. */
+  --accent-primary: #be1e2d;
+  --accent-hover: color-mix(in srgb, var(--accent-primary) 82%, black);
+  --accent-soft: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  --accent-wash: color-mix(in srgb, var(--accent-primary) 7%, var(--bg-surface));
+  --accent-line: color-mix(in srgb, var(--accent-primary) 28%, var(--border-subtle));
+  --paper-texture: radial-gradient(rgba(91, 67, 45, 0.055) 0.55px, transparent 0.75px);
+  --tape-color: rgba(212, 184, 132, 0.72);
+  --ink: #2c221e;
 
   --status-open: #3d7353;
   --status-progress: #b57c1e;
@@ -44,9 +51,11 @@
   --text-muted: #b8aba1;
   --border-subtle: #423934;
 
-  --accent-primary: #df6c43;
-  --accent-hover: #ee8059;
-  --accent-soft: rgba(223, 108, 67, 0.16);
+  --accent-hover: color-mix(in srgb, var(--accent-primary) 80%, white);
+  --accent-soft: color-mix(in srgb, var(--accent-primary) 20%, transparent);
+  --paper-texture: radial-gradient(rgba(245, 239, 230, 0.035) 0.55px, transparent 0.75px);
+  --tape-color: rgba(151, 115, 77, 0.58);
+  --ink: #f5efe6;
 
   --status-open: #63a37d;
   --status-progress: #e0a73e;
@@ -69,6 +78,8 @@ html {
 body {
   margin: 0;
   background-color: var(--bg-primary);
+  background-image: var(--paper-texture);
+  background-size: 6px 6px;
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -118,6 +129,10 @@ h3 {
   margin-top: var(--space-xl);
 }
 
+.section-block > h2 {
+  margin-bottom: var(--space-md);
+}
+
 .section-header {
   display: flex;
   flex-wrap: wrap;
@@ -125,6 +140,15 @@ h3 {
   justify-content: space-between;
   gap: var(--space-sm);
   margin-bottom: var(--space-md);
+}
+
+.section-header h2::after {
+  content: "";
+  display: block;
+  width: 3.25rem;
+  margin-top: 0.55rem;
+  border-top: 1px solid var(--accent-primary);
+  opacity: 0.65;
 }
 
 .text-muted {
@@ -160,7 +184,8 @@ h3 {
 
 .brand-link {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .brand-title {
@@ -294,3 +319,12 @@ h3 {
   gap: var(--space-sm);
   font-size: 0.8rem;
 }
+
+/* ITI logo in the header */
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-text { display: flex; flex-direction: column; }
