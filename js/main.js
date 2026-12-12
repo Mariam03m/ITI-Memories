@@ -72,12 +72,12 @@ function renderSharedChrome(config) {
               <a href="${pagesDir}cinema.html">Soft Skills Cinema</a>
               <a href="${pagesDir}timeline.html">Journey Timeline</a>
               <a href="${pagesDir}chat.html">Community Chat (Sim)</a>
-              <a href="${pagesDir}setup.html">Setup &amp; Export/Import</a>
             </div>
           </div>
         </nav>
 
         <div class="nav-actions">
+        <a class="icon-btn" href="${pagesDir}login.html">Account</a>
           <span class="demo-pill" title="Demo Identity – Not Real Login">
             Demo: ${escapeHtml(activeUser.name)} (Not real login)
           </span>
@@ -109,7 +109,6 @@ function renderSharedChrome(config) {
         </div>
         <div class="footer-bottom">
           <span>Client-Side Development Project • Vanilla HTML5, CSS3 &amp; ES6</span>
-          <a href="${pagesDir}setup.html">Template Setup &amp; JSON Backup</a>
         </div>
       </div>
     `;

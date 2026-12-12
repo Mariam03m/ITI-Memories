@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign up – ITI Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header id="app-header" class="site-header"></header>
+
+  <main class="main-content container">
+    <div class="card" style="max-width:420px; margin:0 auto;">
+      <h1>Sign up</h1>
+      <p class="notice-banner">Class demo: the account stays in this browser. Don't use a real password.</p>
+      <form id="auth-form" data-mode="signup">
+        <div class="form-field">
+          <label for="auth-name">Full name</label>
+          <input id="auth-name" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="auth-track">Track</label>
+          <input id="auth-track" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="auth-birth">Birth date</label>
+          <input id="auth-birth" type="date" required />
+        </div>
+        <div class="form-field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" required />
+        </div>
+        <div class="form-field">
+          <label for="auth-password">Password (at least 6 characters)</label>
+          <input id="auth-password" type="password" required minlength="6" />
+        </div>
+        <button class="btn btn-primary" type="submit">Create account</button>
+        <p>Have an account? <a href="./login.html">Log in</a></p>
+      </form>
+      <p id="auth-status" role="status"></p>
+    </div>
+  </main>
+
+  <footer id="app-footer" class="site-footer"></footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
