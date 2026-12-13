@@ -154,6 +154,16 @@ function renderSharedChrome(config) {
 
 async function bootPage(pageInitCallback) {
   const appState = await initAppData();
+  const loggedIn = Boolean(localStorage.getItem(makeKey(appState.config, "session")));
+  const page = window.location.pathname.split("/").pop() || "index.html";
+  const openPages = ["index.html", "login.html", "signup.html"];
+
+  if (!loggedIn && !openPages.includes(page)) {
+    window.location.replace(`${getRootPrefix()}pages/login.html`);
+    return;
+  }
+
+  document.body.classList.toggle("guest", !loggedIn);
   renderSharedChrome(appState.config);
   if (typeof pageInitCallback === "function") {
     pageInitCallback(appState);

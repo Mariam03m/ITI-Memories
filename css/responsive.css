@@ -135,3 +135,5 @@
 @media (max-width: 820px) {
   .site-header .nav-links { top: 86px; background: #fafafa; }
 }
+body.guest .section-block,
+body.guest .hero-card .btn { display: none; }
