@@ -1,67 +1,82 @@
-bootPage(({ config }) => {
-  let channel = "general";
-  const activeUser = getActiveUser(config);
-  const students = readCollection(config, "students");
-  const names = Object.fromEntries(students.map((s) => [s.id, s.name]));
+/* ==========================================================================
+   ITI Memories - Community Chat SIMULATION (chat.js)
+   Messages are saved only in THIS browser. Other students cannot see them.
+   The "reply" is a fake message added by setTimeout to show the idea.
+   ========================================================================== */
 
+bootPage(({ config }) => {
+  /* ---------- 1. Data & elements ---------- */
+  const activeUser = getActiveUser(config);
+  const names = buildNameLookup(loadList(config, "students"));
+
+  // Channel names come from config.json; if missing, use the channels found in saved data.
+  const channels = config.chatChannels || Object.keys(loadList(config, "chat"));
+  let currentChannel = channels[0] || "general";
+
+  const channelList = document.getElementById("channel-list");
   const msgBox = document.getElementById("chat-messages");
   const titleEl = document.getElementById("active-channel-title");
+  const input = document.getElementById("chat-input");
 
-  function renderMessages() {
-    const chatData = readCollection(config, "chat");
-    const list = chatData[channel] || [];
-    titleEl.textContent = `#${channel}`;
-    msgBox.innerHTML = list.map((m) => `
-      <div class="chat-bubble">
-        <div style="font-size:0.8rem; font-weight:600;">
-          ${escapeHtml(names[m.senderId] || activeUser.name)}
-          <span class="text-muted" style="font-weight:400;">• ${escapeHtml(m.time)} (Local Sim)</span>
-        </div>
-        <div>${escapeHtml(m.text)}</div>
-      </div>
-    `).join("") || `<p class="text-muted">No simulated messages in #${escapeHtml(channel)} yet.</p>`;
-    msgBox.scrollTop = msgBox.scrollHeight;
-  }
+  /* ---------- 2. Channel buttons (generated, not hardcoded in HTML) ---------- */
+  channelList.innerHTML = channels.map((name, index) => `
+    <button class="tab-btn ${index === 0 ? "active" : ""}" type="button" data-tab="${escapeHtml(name)}">#${escapeHtml(name)}</button>
+  `).join("");
 
-  document.querySelectorAll("button[data-channel]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("button[data-channel]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      channel = btn.getAttribute("data-channel");
-      renderMessages();
-    });
+  setupTabs(channelList, (channelName) => {
+    currentChannel = channelName;
+    renderMessages();
   });
 
-  document.getElementById("chat-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("chat-input");
+  /* ---------- 3. Messages ---------- */
+
+  // Adds one message to a channel and saves it.
+  function addMessage(channelName, senderId, text) {
+    const chatData = loadList(config, "chat");
+    if (!chatData[channelName]) chatData[channelName] = [];
+    chatData[channelName].push({ id: createId("msg"), senderId, text, time: getShortTime() });
+    saveList(config, "chat", chatData);
+  }
+
+  function renderMessages() {
+    const messages = loadList(config, "chat")[currentChannel] || [];
+    titleEl.textContent = `#${currentChannel}`;
+
+    renderList(
+      msgBox,
+      messages,
+      (m) => `
+        <div class="chat-bubble ${m.senderId === activeUser.id ? "chat-bubble-mine" : ""}">
+          <div class="chat-meta">
+            ${escapeHtml(getStudentName(names, m.senderId))}
+            <span class="text-muted">• ${escapeHtml(m.time)} (Local Sim)</span>
+          </div>
+          <div>${escapeHtml(m.text)}</div>
+        </div>
+      `,
+      `No simulated messages in #${currentChannel} yet.`
+    );
+    msgBox.scrollTop = msgBox.scrollHeight; // jump to newest message
+  }
+
+  /* ---------- 4. Send ---------- */
+  document.getElementById("chat-form").addEventListener("submit", (event) => {
+    event.preventDefault();
     const text = input.value.trim();
     if (!text) return;
 
-    const chatData = readCollection(config, "chat");
-    chatData[channel] = chatData[channel] || [];
-    const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    chatData[channel].push({
-      id: `msg_${Date.now()}`,
-      senderId: activeUser.id,
-      text,
-      time: nowTime
-    });
-    writeCollection(config, "chat", chatData);
+    addMessage(currentChannel, activeUser.id, text);
     input.value = "";
     renderMessages();
 
-    const targetChannel = channel;
+    // Fake reply after half a second, from the student set in config.json.
+    const replyChannel = currentChannel;
+    const replyFrom = config.simulatedReplyStudentId || "stu_03";
+    if (replyFrom === activeUser.id) return; // don't reply to yourself
+
     setTimeout(() => {
-      const updated = readCollection(config, "chat");
-      updated[targetChannel].push({
-        id: `msg_${Date.now() + 1}`,
-        senderId: "stu_03",
-        text: "Simulated reply: Noted! Remember this chat runs locally in your browser.",
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
-      writeCollection(config, "chat", updated);
-      if (channel === targetChannel) renderMessages();
+      addMessage(replyChannel, replyFrom, "Simulated reply: Noted! Remember this chat runs locally in your browser.");
+      if (currentChannel === replyChannel) renderMessages();
     }, 500);
   });
 

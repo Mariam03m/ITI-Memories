@@ -1,10 +1,22 @@
+/* ==========================================================================
+   ITI Memories - Journey Timeline (timeline.js)
+   Milestones are sorted by date so the story reads from first day to graduation.
+   ========================================================================== */
+
 bootPage(({ config }) => {
-  const items = readCollection(config, "timeline");
-  document.getElementById("timeline-list").innerHTML = items.map((item) => `
-    <div class="timeline-item card">
-      <span class="badge badge-type">${escapeHtml(item.date)}</span>
-      <h3 style="margin-top:0.35rem;">${escapeHtml(item.title)}</h3>
-      <p class="text-muted" style="margin:0;">${escapeHtml(item.description)}</p>
-    </div>
-  `).join("");
+  // Copy the array before sorting so we don't change the saved data order.
+  const items = [...loadList(config, "timeline")].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+  renderList(
+    document.getElementById("timeline-list"),
+    items,
+    (item) => `
+      <div class="timeline-item card">
+        <span class="badge badge-type">${escapeHtml(item.date)}</span>
+        <h3 class="spaced-top-sm">${escapeHtml(item.title)}</h3>
+        <p class="text-muted no-margin">${escapeHtml(item.description)}</p>
+      </div>
+    `,
+    "No milestones yet."
+  );
 });

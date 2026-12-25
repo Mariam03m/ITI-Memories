@@ -2,7 +2,7 @@ bootPage(({ config, seedData }) => {
   document.getElementById("cfg-branch").value = config.branchName;
   document.getElementById("cfg-intake").value = config.intake;
   document.getElementById("cfg-motto").value = config.motto;
-  document.getElementById("cfg-accent").value = config.accentColor || "#C85A32";
+  document.getElementById("cfg-accent").value = config.accentColor || "#BE1E2D";
 
   const statusEl = document.getElementById("setup-status");
   const ioBox = document.getElementById("json-io-box");
@@ -17,6 +17,7 @@ bootPage(({ config, seedData }) => {
     });
     renderSharedChrome(updated);
     statusEl.textContent = "Saved intake branding to this browser's LocalStorage.";
+    showToast("Branding saved in this browser.");
   });
 
   document.getElementById("export-json-btn").addEventListener("click", () => {

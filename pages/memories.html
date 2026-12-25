@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../assets/images/iti-logo.png" />
   <title>Memories Wall – ITI Memories</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
@@ -18,13 +19,13 @@
         <h1>Memories Wall</h1>
         <p class="text-muted">Polaroid snapshots from labs, study sprints, and intake moments.</p>
       </div>
-      <div style="display:flex; gap:0.5rem;">
+      <div class="button-row">
         <button id="shuffle-memory-btn" class="btn btn-secondary" type="button">Shuffle Spotlight</button>
         <button id="toggle-mem-form-btn" class="btn btn-primary" type="button">+ Add Memory</button>
       </div>
     </div>
 
-    <form id="add-memory-form" class="card form-grid" style="display:none; margin-bottom:1.5rem;" novalidate>
+    <form id="add-memory-form" class="card form-grid spaced-bottom hidden" novalidate>
       <h3>New Polaroid Memory</h3>
       <div class="grid-2">
         <div class="form-field">
@@ -47,9 +48,25 @@
       </div>
       <div class="grid-2">
         <div class="form-field">
-          <label for="mem-img">Photo URL (optional — avoids large LocalStorage strings)</label>
-          <input id="mem-img" type="url" placeholder="https://..." />
+          <label for="mem-photo">Upload a photo (optional)</label>
+          <input id="mem-photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-describedby="mem-photo-help mem-photo-error" />
+          <p id="mem-photo-help" class="form-hint">Choose a JPG, PNG, WebP, or GIF up to 10 MB. Photos are resized and saved in this browser.</p>
+          <p id="mem-photo-error" class="form-error" role="alert"></p>
+          <div id="mem-photo-preview" class="photo-preview hidden" aria-live="polite">
+            <img id="mem-photo-preview-image" alt="Selected memory photo preview" />
+            <div class="photo-preview-details">
+              <span id="mem-photo-name" class="small-text"></span>
+              <button id="remove-mem-photo" class="btn btn-secondary btn-small" type="button">Remove photo</button>
+            </div>
+          </div>
         </div>
+        <div class="form-field">
+          <label for="mem-img">Or use a photo URL (optional)</label>
+          <input id="mem-img" type="url" placeholder="https://..." />
+          <p class="form-hint">Choose an upload or a URL; you don’t need both.</p>
+        </div>
+      </div>
+      <div class="grid-2">
         <div class="form-field">
           <label for="mem-color">Polaroid Backdrop Tint</label>
           <select id="mem-color">
@@ -59,11 +76,12 @@
           </select>
         </div>
       </div>
+      <p id="mem-form-error" class="form-error" role="alert"></p>
       <button type="submit" class="btn btn-primary">Save Memory</button>
     </form>
 
     <div class="toolbar">
-      <select id="mem-category-filter" aria-label="Filter memories by category" style="width:auto;">
+      <select id="mem-category-filter" aria-label="Filter memories by category" class="auto-width">
         <option value="ALL">All Categories</option>
         <option value="Labs & Coding">Labs &amp; Coding</option>
         <option value="Events">Events</option>
@@ -79,6 +97,7 @@
 
   <script src="../js/storage.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/helpers.js"></script>
   <script src="../js/memories.js"></script>
 </body>
 </html>
