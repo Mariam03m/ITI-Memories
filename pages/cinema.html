@@ -15,6 +15,34 @@
   <main class="main-content container">
     <h1>Soft Skills Cinema</h1>
     <p class="text-muted">Curated talks on communication, teamwork, and clear thinking.</p>
+    <form id="cinema-form" class="card form-grid spaced-top" novalidate>
+      <h3>Add a Talk or Video</h3>
+      <div class="grid-2">
+        <div class="form-field">
+          <label for="talk-title">Title *</label>
+          <input id="talk-title" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="talk-speaker">Speaker *</label>
+          <input id="talk-speaker" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="talk-topic">Topic *</label>
+          <input id="talk-topic" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="talk-link">Video Link *</label>
+          <input id="talk-link" type="url" required />
+        </div>
+      </div>
+        <div class="form-field">
+          <label for="talk-summary">Why watch it? *</label>
+          <input id="talk-summary" type="text" required />
+        </div>
+      <p id="cinema-form-error" class="form-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-small fit-content">Add Video</button>
+    </form>
+
     <div id="cinema-grid" class="grid-2 spaced-top"></div>
   </main>
   <footer id="app-footer" class="site-footer"></footer>

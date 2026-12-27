@@ -463,64 +463,7 @@
       "recommendedBy": "stu_07"
     }
   ],
-  "cinema": [
-    {
-      "id": "cin_401",
-      "title": "What the Heck Is the Event Loop Anyway?",
-      "speaker": "Philip Roberts",
-      "topic": "JavaScript Runtime",
-      "summary": "Visualises the call stack and task queue so async code makes sense.",
-      "link": "https://www.youtube.com/watch?v=8aGhZQkoFbQ"
-    },
-    {
-      "id": "cin_402",
-      "title": "How to Speak So That People Want to Listen",
-      "speaker": "Julian Treasure",
-      "topic": "Communication",
-      "summary": "Voice, pacing and structure for demos and stand-ups.",
-      "link": "https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen"
-    },
-    {
-      "id": "cin_403",
-      "title": "Your Body Language May Shape Who You Are",
-      "speaker": "Amy Cuddy",
-      "topic": "Confidence",
-      "summary": "Useful before interviews and project presentations.",
-      "link": "https://www.ted.com/talks/amy_cuddy_your_body_language_may_shape_who_you_are"
-    },
-    {
-      "id": "cin_404",
-      "title": "Inside the Mind of a Master Procrastinator",
-      "speaker": "Tim Urban",
-      "topic": "Time Management",
-      "summary": "A funny look at deadlines — very relatable before project week.",
-      "link": "https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator"
-    },
-    {
-      "id": "cin_405",
-      "title": "Grit: The Power of Passion and Perseverance",
-      "speaker": "Angela Lee Duckworth",
-      "topic": "Mindset",
-      "summary": "Why sticking with hard problems matters more than talent.",
-      "link": "https://www.ted.com/talks/angela_lee_duckworth_grit_the_power_of_passion_and_perseverance"
-    },
-    {
-      "id": "cin_406",
-      "title": "How Great Leaders Inspire Action",
-      "speaker": "Simon Sinek",
-      "topic": "Leadership",
-      "summary": "Start with why — great for pitching freelance projects.",
-      "link": "https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
-    },
-    {
-      "id": "cin_407",
-      "title": "The Power of Vulnerability",
-      "speaker": "Brené Brown",
-      "topic": "Teamwork",
-      "summary": "Asking for help is a strength in any dev team.",
-      "link": "https://www.ted.com/talks/brene_brown_the_power_of_vulnerability"
-    }
-  ],
+  "cinema": [],
   "timeline": [
     {
       "id": "tl_501",

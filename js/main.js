@@ -79,7 +79,6 @@ function renderSharedChrome(config) {
               <a href="${pagesDir}showcase.html">Project Showcase</a>
               <a href="${pagesDir}books.html">Book Club</a>
               <a href="${pagesDir}cinema.html">Soft Skills Cinema</a>
-              <a href="${pagesDir}timeline.html">Journey Timeline</a>
               <a href="${pagesDir}chat.html">Community Chat</a>
             </div>
           </div>
