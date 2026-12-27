@@ -96,8 +96,8 @@ function createSkillChips(skills, userSkills = []) {
 }
 
 // One Polaroid card, shared by the Home page and the Memories Wall.
-// showLikeButton = true adds the ♥ button (Memories Wall only).
-function createPolaroidCard(memory, authorName, showLikeButton = false) {
+// Optional like and edit buttons are used on the Memories Wall.
+function createPolaroidCard(memory, authorName, showLikeButton = false, showEditButton = false) {
   const colorTones = {
     "#EADBC8": "tone-sand",
     "#E7D3CD": "tone-clay",
@@ -111,6 +111,9 @@ function createPolaroidCard(memory, authorName, showLikeButton = false) {
   const likeButton = showLikeButton
     ? `<button class="btn btn-secondary btn-small" data-like="${escapeHtml(memory.id)}">♥ ${memory.likes || 0}</button>`
     : "";
+  const editButton = showEditButton
+    ? `<button class="btn btn-secondary btn-small" data-edit="${escapeHtml(memory.id)}" type="button">Edit</button>`
+    : "";
 
   return `
     <article class="polaroid-card">
@@ -122,6 +125,7 @@ function createPolaroidCard(memory, authorName, showLikeButton = false) {
       <div class="card-footer-row text-muted small-text">
         <span>${escapeHtml(authorName)} • ${escapeHtml(memory.date)}</span>
         ${likeButton}
+        ${editButton}
       </div>
     </article>
   `;

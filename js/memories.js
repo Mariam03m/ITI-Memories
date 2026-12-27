@@ -18,11 +18,18 @@ bootPage(({ config }) => {
   const photoName = document.getElementById("mem-photo-name");
   const submitButton = form.querySelector('button[type="submit"]');
   const submitButtonLabel = submitButton.textContent;
+  const formTitle = form.querySelector("h3");
   const maxPhotoBytes = 10 * 1024 * 1024;
   const maxCompressedBytes = 300 * 1024;
   let selectedPhoto = null;
   let photoPreviewUrl = "";
+  let editingMemoryId = null;
+  let editingImageUrl = "";
   let savingMemory = false;
+
+  function isAuthenticatedUser() {
+    return localStorage.getItem(makeKey(config, "session")) === activeUser.id;
+  }
 
   /* ---------- 2. Render ---------- */
   // listOverride lets "Shuffle" pass an already-mixed list.
@@ -36,7 +43,7 @@ bootPage(({ config }) => {
     renderList(
       grid,
       items,
-      (m) => createPolaroidCard(m, getStudentName(names, m.authorId), true),
+      (m) => createPolaroidCard(m, getStudentName(names, m.authorId), true, isAuthenticatedUser() && m.authorId === activeUser.id),
       "No memories in this category yet."
     );
   }
@@ -63,10 +70,51 @@ bootPage(({ config }) => {
 
   function clearSelectedPhoto() {
     selectedPhoto = null;
+    editingImageUrl = "";
     photoInput.value = "";
+    photoUrlInput.value = "";
     releasePhotoPreview();
     showFormError("mem-photo-error", "");
     photoInput.removeAttribute("aria-invalid");
+  }
+
+  function resetMemoryForm() {
+    form.reset();
+    editingMemoryId = null;
+    clearSelectedPhoto();
+    showFormError("mem-form-error", "");
+    ["mem-title", "mem-caption", "mem-img"].forEach((inputId) => {
+      document.getElementById(inputId).removeAttribute("aria-invalid");
+    });
+    formTitle.textContent = "New Polaroid Memory";
+    submitButton.textContent = submitButtonLabel;
+  }
+
+  function showExistingPhotoPreview(imageUrl) {
+    releasePhotoPreview();
+    if (!imageUrl) return;
+    photoPreviewImage.src = imageUrl;
+    photoName.textContent = "Current photo";
+    photoPreview.classList.remove("hidden");
+  }
+
+  function editMemory(memoryId) {
+    if (!isAuthenticatedUser()) return;
+    const memory = loadList(config, "memories").find((item) => item.id === memoryId);
+    if (!memory || memory.authorId !== activeUser.id) return;
+
+    resetMemoryForm();
+    editingMemoryId = memory.id;
+    editingImageUrl = memory.imageUrl || "";
+    document.getElementById("mem-title").value = memory.title || "";
+    document.getElementById("mem-caption").value = memory.caption || "";
+    document.getElementById("mem-category").value = memory.category || "Labs & Coding";
+    document.getElementById("mem-color").value = memory.cardColor || "#EADBC8";
+    showExistingPhotoPreview(editingImageUrl);
+    formTitle.textContent = "Edit Polaroid Memory";
+    submitButton.textContent = "Update Memory";
+    form.classList.remove("hidden");
+    document.getElementById("mem-title").focus();
   }
 
   function showPhotoError(message) {
@@ -136,9 +184,15 @@ bootPage(({ config }) => {
 
   /* ---------- 3. Events ---------- */
 
-  // Show / hide the add form (CSS class "hidden" = display: none).
+  // Always start a new memory with an empty form.
   document.getElementById("toggle-mem-form-btn").addEventListener("click", () => {
-    form.classList.toggle("hidden");
+    resetMemoryForm();
+    form.classList.remove("hidden");
+  });
+
+  document.getElementById("cancel-mem-form").addEventListener("click", () => {
+    resetMemoryForm();
+    form.classList.add("hidden");
   });
 
   photoInput.addEventListener("change", () => {
@@ -148,19 +202,24 @@ bootPage(({ config }) => {
     photoInput.removeAttribute("aria-invalid");
 
     const file = photoInput.files[0];
-    if (!file) return;
+    if (!file) {
+      showExistingPhotoPreview(editingImageUrl);
+      return;
+    }
 
     const acceptedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
     if (!acceptedTypes.includes(file.type.toLowerCase())) {
       photoInput.value = "";
       showPhotoError("Choose a JPG, PNG, WebP, or GIF image.");
       showToast("That file type is not supported.", "error");
+      showExistingPhotoPreview(editingImageUrl);
       return;
     }
     if (file.size > maxPhotoBytes) {
       photoInput.value = "";
       showPhotoError("Choose a photo smaller than 10 MB.");
       showToast("That photo is too large to upload.", "error");
+      showExistingPhotoPreview(editingImageUrl);
       return;
     }
 
@@ -175,7 +234,11 @@ bootPage(({ config }) => {
   document.getElementById("remove-mem-photo").addEventListener("click", clearSelectedPhoto);
 
   photoUrlInput.addEventListener("input", () => {
-    if (photoUrlInput.value.trim() && selectedPhoto) clearSelectedPhoto();
+    if (photoUrlInput.value.trim() && selectedPhoto) {
+      selectedPhoto = null;
+      photoInput.value = "";
+      releasePhotoPreview();
+    }
     photoUrlInput.removeAttribute("aria-invalid");
     showFormError("mem-form-error", "");
   });
@@ -196,6 +259,12 @@ bootPage(({ config }) => {
 
   // Like button (event delegation: one listener on the grid for all cards).
   grid.addEventListener("click", (event) => {
+    const editButton = event.target.closest("button[data-edit]");
+    if (editButton) {
+      editMemory(editButton.dataset.edit);
+      return;
+    }
+
     const btn = event.target.closest("button[data-like]");
     if (!btn) return;
 
@@ -249,28 +318,47 @@ bootPage(({ config }) => {
     savingMemory = true;
     submitButton.disabled = true;
     submitButton.textContent = "Saving memory...";
+    const wasEditing = Boolean(editingMemoryId);
 
     try {
-      const imageUrl = selectedPhoto ? await compressPhoto(selectedPhoto) : photoUrl;
+      const imageUrl = selectedPhoto ? await compressPhoto(selectedPhoto) : photoUrl || editingImageUrl;
+      if (editingMemoryId && !isAuthenticatedUser()) {
+        showToast("You must be logged in to edit a memory.", "error");
+        return;
+      }
+
       const memories = loadList(config, "memories");
-      memories.unshift({
-        id: createId("mem"),
-        title,
-        caption,
-        category: getValue("mem-category"),
-        authorId: activeUser.id,
-        date: new Date().toISOString().slice(0, 10),
-        imageUrl,
-        cardColor: getValue("mem-color"),
-        likes: 0
-      });
+      if (editingMemoryId) {
+        const memory = memories.find((item) => item.id === editingMemoryId);
+        if (!memory || memory.authorId !== activeUser.id) {
+          showToast("This memory can no longer be edited.", "error");
+          return;
+        }
+        Object.assign(memory, {
+          title,
+          caption,
+          category: getValue("mem-category"),
+          imageUrl,
+          cardColor: getValue("mem-color")
+        });
+      } else {
+        memories.unshift({
+          id: createId("mem"),
+          title,
+          caption,
+          category: getValue("mem-category"),
+          authorId: activeUser.id,
+          date: new Date().toISOString().slice(0, 10),
+          imageUrl,
+          cardColor: getValue("mem-color"),
+          likes: 0
+        });
+      }
 
       if (saveList(config, "memories", memories)) {
-        form.reset();
-        clearSelectedPhoto();
-        showFormError("mem-form-error", "");
+        resetMemoryForm();
         form.classList.add("hidden");
-        showToast("Memory pinned to the wall!");
+        showToast(wasEditing ? "Memory updated!" : "Memory pinned to the wall!");
         renderMemories();
       }
     } catch (error) {
