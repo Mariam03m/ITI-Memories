@@ -1,5 +1,7 @@
 # ITI Memories
 
+[Live Demo](https://mariam03m.github.io/ITI-Memories/) · [Presentation Flow](flow-of-project.md)
+
 ITI Memories is a responsive, browser-based yearbook and community platform for the ITI Assiut branch. It demonstrates a complete student experience using HTML5, CSS3, vanilla JavaScript, JSON data, and browser LocalStorage.
 
 The project is designed as a **class presentation demo**: students can explore trainee profiles, create memories and projects, manage community content, and switch between light and dark themes without a backend.
@@ -15,7 +17,6 @@ The project is designed as a **class presentation demo**: students can explore t
 - Project Showcase for class work
 - Book Club recommendations
 - Soft Skills Cinema resources
-- Journey Timeline
 - Simulated Community Chat
 - Light and dark themes
 - Responsive desktop, tablet, and mobile layouts
@@ -66,6 +67,10 @@ The repository includes a GitHub Actions workflow that deploys the static site w
 
 For a manual deployment, use **Actions → Deploy to GitHub Pages → Run workflow**.
 
+Live deployment:
+
+- https://mariam03m.github.io/ITI-Memories/
+
 ## First-Time Use
 
 1. Open the home page as a guest.
@@ -113,7 +118,7 @@ The app stores these collections in LocalStorage:
 - Memories
 - Books
 - Cinema items
-- Timeline entries
+- Legacy timeline seed data
 - Chat messages
 - Birthday wishes
 - Accounts
@@ -146,7 +151,7 @@ Update `data/config.json` to change presentation values such as:
 - Logo paths
 - Storage key prefix
 
-Update `data/demo-data.json` to change the initial students, projects, memories, books, timeline, chat, or other seeded content.
+Update `data/demo-data.json` to change the initial students, projects, memories, books, cinema, chat, or other seeded content.
 
 For a new branch or intake, back up the project and update the configuration and demo data together.
 
@@ -168,7 +173,7 @@ ITI trainees need a single place to remember the learning journey, recognize cla
 
 ### Solution
 
-ITI Memories turns those needs into a simple digital yearbook. The home page provides an overview, while focused pages cover students, projects, memories, birthdays, books, skills, timeline, and chat.
+ITI Memories turns those needs into a simple digital yearbook. The home page provides an overview, while focused pages cover students, projects, memories, birthdays, books, soft skills, and chat.
 
 ### Technologies
 
