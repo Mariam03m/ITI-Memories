@@ -7,7 +7,7 @@ const FALLBACK_CONFIG = {
   appName: "ITI Memories",
   motto: "Learn Together. Build Together. Grow Together. Remember Forever.",
   branchName: "ITI Assiut Branch",
-  intake: "Intake 46",
+  intake: "Intake 47",
   track: "Client-Side & Software Engineering",
   accentColor: "#BE1E2D",
   graduationDate: "2027-04-01T18:00:00",
