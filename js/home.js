@@ -60,7 +60,7 @@ bootPage(({ config }) => {
         <div><span class="badge badge-type">${escapeHtml(p.collaborationType)}</span></div>
         <h3>${escapeHtml(p.title)}</h3>
         <p class="text-muted">${escapeHtml(p.description)}</p>
-        <strong>${(p.acceptedMemberIds || []).length} of ${p.slotsTotal} found</strong>
+        <strong>${(p.acceptedMemberIds || []).length + (p.outsideCount || 0)} of ${p.slotsTotal} found</strong>
       </article>
     `,
     "No projects yet. Visit the Freelance Hub to post one."
