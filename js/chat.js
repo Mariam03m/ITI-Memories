@@ -1,7 +1,6 @@
 /* ==========================================================================
-   ITI Memories - Community Chat SIMULATION (chat.js)
-   Messages are saved only in THIS browser. Other students cannot see them.
-   The "reply" is a fake message added by setTimeout to show the idea.
+   ITI Memories - Community Chat (chat.js)
+   Messages are saved only in this browser.
    ========================================================================== */
 
 bootPage(({ config }) => {
@@ -28,6 +27,13 @@ bootPage(({ config }) => {
     renderMessages();
   });
 
+  // Remove old automatic replies that are already saved in this browser.
+  const saved = loadList(config, "chat");
+  for (const name in saved) {
+    saved[name] = saved[name].filter((m) => !m.text.startsWith("Simulated reply"));
+  }
+  saveList(config, "chat", saved);
+
   /* ---------- 3. Messages ---------- */
 
   // Adds one message to a channel and saves it.
@@ -49,15 +55,34 @@ bootPage(({ config }) => {
         <div class="chat-bubble ${m.senderId === activeUser.id ? "chat-bubble-mine" : ""}">
           <div class="chat-meta">
             ${escapeHtml(getStudentName(names, m.senderId))}
-            <span class="text-muted">• ${escapeHtml(m.time)} (Local Sim)</span>
+            <span class="text-muted">• ${escapeHtml(m.time)}</span>
           </div>
           <div>${escapeHtml(m.text)}</div>
+          ${m.senderId === activeUser.id
+            ? `<button class="btn btn-secondary btn-small" type="button" data-delete="${messages.indexOf(m)}">Delete</button>`
+            : ""}
         </div>
       `,
-      `No simulated messages in #${currentChannel} yet.`
+      `No messages in #${currentChannel} yet.`
     );
     msgBox.scrollTop = msgBox.scrollHeight; // jump to newest message
   }
+
+  // Delete one of my own messages.
+  msgBox.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-delete]");
+    if (!btn) return;
+
+    const chatData = loadList(config, "chat");
+    const messages = chatData[currentChannel] || [];
+    const index = Number(btn.dataset.delete);
+    if (!messages[index] || messages[index].senderId !== activeUser.id) return;
+    if (!window.confirm("Delete this message?")) return;
+
+    messages.splice(index, 1);
+    saveList(config, "chat", chatData);
+    renderMessages();
+  });
 
   /* ---------- 4. Send ---------- */
   document.getElementById("chat-form").addEventListener("submit", (event) => {
@@ -68,16 +93,6 @@ bootPage(({ config }) => {
     addMessage(currentChannel, activeUser.id, text);
     input.value = "";
     renderMessages();
-
-    // Fake reply after half a second, from the student set in config.json.
-    const replyChannel = currentChannel;
-    const replyFrom = config.simulatedReplyStudentId || "stu_03";
-    if (replyFrom === activeUser.id) return; // don't reply to yourself
-
-    setTimeout(() => {
-      addMessage(replyChannel, replyFrom, "Simulated reply: Noted! Remember this chat runs locally in your browser.");
-      if (currentChannel === replyChannel) renderMessages();
-    }, 500);
   });
 
   renderMessages();
