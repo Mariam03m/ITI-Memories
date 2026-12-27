@@ -158,7 +158,8 @@ function resetToDemoData(config, seedData) {
 
 function getActiveUser(config) {
   const students = readCollection(config, "students");
-  const activeId = localStorage.getItem(makeKey(config, "activeUserId"));
+  const sessionId = localStorage.getItem(makeKey(config, "session"));
+  const activeId = sessionId || localStorage.getItem(makeKey(config, "activeUserId"));
   return students.find((s) => s.id === activeId) || students[0] || {
     id: "guest",
     name: "Guest Student",
