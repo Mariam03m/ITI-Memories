@@ -157,3 +157,39 @@
 }
 body.guest .section-block,
 body.guest .hero-card .btn { display: none; }
+/* Main menu: a button beside search that opens all pages */
+.site-header .main-menu { position: relative; }
+.site-header .main-menu .hamburger-btn { display: inline-flex; }
+.site-header .main-menu .nav-links {
+  display: none; position: absolute; top: 100%; right: 0; left: auto;
+  width: 230px; max-height: 75vh; overflow-y: auto; z-index: 60;
+  flex-direction: column; align-items: stretch; gap: 0.2rem; padding: 0.6rem;
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-hover);
+}
+.site-header .main-menu .nav-links.open { display: flex; }
+.site-header .main-menu .dropdown-toggle { display: none; }
+.site-header .main-menu .dropdown-menu {
+  display: flex; flex-direction: column; position: static;
+  padding: 0; border: 0; box-shadow: none; background: transparent;
+}
+@media (hover: hover) {
+  .site-header .main-menu:hover .nav-links { display: flex; }
+}
+
+/* Header search line and welcome name */
+.site-header .nav-actions { position: relative; }
+.site-header .nav-actions button.search-btn { display: inline-flex; }
+.site-header .header-search { position: absolute; top: calc(100% + 8px); right: 0; z-index: 70; width: min(280px, 80vw); }
+.site-header .header-search[hidden] { display: none; }
+.site-header .header-search input {
+  width: 100%; padding: 0.65rem 1rem; border-radius: 999px;
+  border: 1px solid var(--border-subtle); background: var(--bg-elevated); box-shadow: var(--shadow-hover);
+}
+.site-header .account-btn:has(.welcome-text) { width: auto; padding: 0 0.9rem; gap: 0.5rem; border-radius: 999px; }
+.welcome-text { font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+@media (max-width: 600px) {
+  .site-header .account-btn:has(.welcome-text) { padding: 0 0.6rem; }
+  .welcome-text { font-size: 0; }
+  .welcome-text::before { content: "Hi"; font-size: 0.8rem; }
+}

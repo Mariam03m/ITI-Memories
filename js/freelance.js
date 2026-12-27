@@ -20,9 +20,21 @@ function statusBadgeClass(status) {
   return "badge-completed";
 }
 
+// Members accepted in the app + people the owner found somewhere else.
+function getFoundCount(proj) {
+  return (proj.acceptedMemberIds || []).length + (proj.outsideCount || 0);
+}
+
 bootPage(({ config }) => {
+  // Remove demo projects that this browser saved earlier (ids proj_101 to proj_109).
+  const saved = loadList(config, "projects");
+  const real = saved.filter((p) => !/^proj_10[1-9]$/.test(p.id));
+  if (real.length !== saved.length) saveList(config, "projects", real);
+
   /* ---------- 1. State & elements ---------- */
   let activeTab = "all"; // "all" or "mine"
+  let editingId = null;  // id of the project being edited, or null when adding
+  let openId = null;     // id of my card that is showing its buttons
   const activeUser = getActiveUser(config);
   const names = buildNameLookup(loadList(config, "students"));
   const userSkills = activeUser.skills || [];
@@ -74,7 +86,7 @@ bootPage(({ config }) => {
   // The owner sees Accept / Reject buttons for each pending applicant.
   function createPendingList(proj) {
     const pending = proj.pendingApplicantIds || [];
-    if (proj.ownerId !== activeUser.id || pending.length === 0) return "";
+    if (proj.ownerId !== activeUser.id || openId !== proj.id || pending.length === 0) return "";
 
     const rows = pending.map((stuId) => `
       <div class="applicant-row">
@@ -90,37 +102,54 @@ bootPage(({ config }) => {
   }
 
   // Decides which button/badge to show at the bottom of a card.
+  function createOwnerButtons(proj) {
+    return `
+      <button class="btn btn-secondary btn-small" type="button" data-action="edit" data-proj="${escapeHtml(proj.id)}">Edit</button>
+      <button class="btn btn-secondary btn-small" type="button" data-action="delete" data-proj="${escapeHtml(proj.id)}">Delete</button>
+    `;
+  }
+
   function createActionArea(proj) {
     const accepted = proj.acceptedMemberIds || [];
     const pending = proj.pendingApplicantIds || [];
 
     if (proj.ownerId === activeUser.id) {
       if (proj.status === "Completed") {
-        return `<span class="text-muted small-text">In Project Showcase</span>`;
-      }
-      return `<button class="btn btn-secondary btn-small" data-action="complete" data-proj="${proj.id}">Complete &amp; Send to Showcase</button>`;
+      return createOwnerButtons(proj);      }
+      return `${createOwnerButtons(proj)}<button class="btn btn-secondary btn-small" data-action="complete" data-proj="${proj.id}">Complete &amp; Send to Showcase</button>`;
     }
     if (accepted.includes(activeUser.id)) {
-      return `<span class="badge badge-open">Accepted Member</span>`;
+      return `<span class="badge badge-open">Your request: Accepted</span>`;
     }
     if (pending.includes(activeUser.id)) {
-      return `<span class="badge badge-progress">Request Pending (Simulated)</span>`;
+      return `<span class="badge badge-progress">Your request: Pending</span>`;
+    }
+    if ((proj.rejectedApplicantIds || []).includes(activeUser.id)) {
+      return `<span class="badge badge-completed">Your request: Rejected</span>`;
     }
 
-    const slotsFull = accepted.length >= proj.slotsTotal;
-    const disabled = proj.status !== "Open" || slotsFull ? "disabled" : "";
-    const label = slotsFull ? "Slots Full" : "Apply to Collaborate";
+    const slotsFull = getFoundCount(proj) >= proj.slotsTotal;
+const disabled = proj.status === "Completed" || slotsFull ? "disabled" : "";    const label = slotsFull ? "Slots Full" : "Apply to Collaborate";
     return `<button class="btn btn-primary btn-small" data-action="apply" data-proj="${proj.id}" ${disabled}>${label}</button>`;
   }
 
+  // Yellow label on my own card: how many requests are waiting.
+  function createRequestLabel(proj) {
+    const count = (proj.pendingApplicantIds || []).length;
+    if (proj.ownerId !== activeUser.id || count === 0) return "";
+    return `<span class="badge badge-progress">${count} ${count === 1 ? "request" : "requests"}</span>`;
+  }
+
   function createProjectCard(proj) {
-    const foundCount = (proj.acceptedMemberIds || []).length;
+    const foundCount = getFoundCount(proj);
     const percent = Math.min(100, Math.round((foundCount / Math.max(1, proj.slotsTotal)) * 100));
 
     return `
-      <article class="card project-card">
+      <article class="card project-card ${proj.ownerId === activeUser.id ? "is-mine" : ""}"
+        data-card="${escapeHtml(proj.id)}" ${proj.ownerId === activeUser.id ? `tabindex="0" aria-expanded="${openId === proj.id}"` : ""}>
         <div class="card-top-row">
           <div>
+            ${proj.ownerId === activeUser.id ? `<span class="badge badge-mine">Your project</span>` : ""}
             <span class="badge ${statusBadgeClass(proj.status)}">${escapeHtml(proj.status)}</span>
             <span class="badge badge-type ${proj.collaborationType === "Paid" ? "project-type-paid" : ""}">${escapeHtml(proj.collaborationType)}</span>
           </div>
@@ -146,9 +175,39 @@ bootPage(({ config }) => {
 
         ${createPendingList(proj)}
 
-        <div class="card-actions">${createActionArea(proj)}</div>
+        <div class="card-actions">${createRequestLabel(proj)}${
+          proj.ownerId === activeUser.id && openId !== proj.id
+            ? `<span class="text-muted small-text">Press to manage</span>`
+            : createActionArea(proj)
+        }</div>
       </article>
     `;
+  }
+
+  /* ---------- Add / edit form ---------- */
+
+  // Sets the popup title and button text for "add" or "edit".
+  function setFormMode(projectId) {
+    editingId = projectId;
+    document.getElementById("modal-title").textContent = projectId ? "Edit Project" : "Post a Freelance Project";
+    form.querySelector('button[type="submit"]').textContent = projectId ? "Save Changes" : "Publish Project";
+    form.reset();
+    document.getElementById("proj-deadline").value = defaultDeadline;
+    showFormError("proj-form-error", "");
+  }
+
+  // Fills the form with the project's current values, then opens the popup.
+  function openEditForm(proj) {
+    setFormMode(proj.id);
+    document.getElementById("proj-title").value = proj.title;
+    document.getElementById("proj-desc").value = proj.description;
+    document.getElementById("proj-skills").value = (proj.requiredSkills || []).join(", ");
+    document.getElementById("proj-slots").value = proj.slotsTotal;
+    document.getElementById("proj-type").value = proj.collaborationType;
+    document.getElementById("proj-status").value = proj.status;
+    document.getElementById("proj-found").value = getFoundCount(proj);
+    document.getElementById("proj-deadline").value = (proj.deadline || "").slice(0, 16);
+    openModal("project-modal");
   }
 
   /* ---------- 4. Render ---------- */
@@ -157,16 +216,51 @@ bootPage(({ config }) => {
     renderList(container, visible, createProjectCard, "No freelance projects match your current filter.");
   }
 
+  // Pressing my own card shows or hides its buttons.
+  function toggleCard(card) {
+    if (!card || !card.classList.contains("is-mine")) return;
+    const id = card.dataset.card;
+    openId = openId === id ? null : id;
+    renderProjects();
+    // Rendering makes new cards, so put keyboard focus back.
+    container.querySelector(`[data-card="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+  }
+
+  container.addEventListener("keydown", (event) => {
+    if ((event.key === "Enter" || event.key === " ") && event.target.matches(".is-mine")) {
+      event.preventDefault();
+      toggleCard(event.target);
+    }
+  });
+
   /* ---------- 5. Card button clicks (one listener for all cards = event delegation) ---------- */
   container.addEventListener("click", (event) => {
     const btn = event.target.closest("button[data-action]");
-    if (!btn) return;
+    if (!btn) {
+      toggleCard(event.target.closest("[data-card]"));
+      return;
+    }
 
     const action = btn.dataset.action;
     const stuId = btn.dataset.stu;
     const projects = loadList(config, "projects");
     const proj = projects.find((p) => p.id === btn.dataset.proj);
     if (!proj) return;
+
+    // Edit and delete are only for the owner.
+    if (action === "edit" || action === "delete") {
+      if (proj.ownerId !== activeUser.id) return;
+      if (action === "edit") {
+        openEditForm(proj);
+        return;
+      }
+      if (!window.confirm(`Delete "${proj.title}"? This cannot be undone.`)) return;
+      if (saveList(config, "projects", projects.filter((p) => p.id !== proj.id))) {
+        showToast("Project deleted.");
+        renderProjects();
+      }
+      return;
+    }
 
     proj.pendingApplicantIds = proj.pendingApplicantIds || [];
     proj.acceptedMemberIds = proj.acceptedMemberIds || [];
@@ -178,12 +272,16 @@ bootPage(({ config }) => {
       showToast("Request sent (simulated, saved in this browser).");
     } else if (action === "accept") {
       proj.pendingApplicantIds = proj.pendingApplicantIds.filter((id) => id !== stuId);
-      if (proj.acceptedMemberIds.length < proj.slotsTotal) {
-        proj.acceptedMemberIds.push(stuId);
+      if (getFoundCount(proj) >= proj.slotsTotal) {
+        showToast("The team is already full.", "error");
+        return;
       }
-      if (proj.status === "Open") proj.status = "In Progress";
+      proj.acceptedMemberIds.push(stuId);
+      // Stay "Open" until every slot is filled.
+      if (proj.status === "Open" && getFoundCount(proj) >= proj.slotsTotal) proj.status = "In Progress";
       showToast(`${getStudentName(names, stuId)} joined the team.`);
     } else if (action === "reject") {
+      proj.rejectedApplicantIds = [...(proj.rejectedApplicantIds || []), stuId];
       proj.pendingApplicantIds = proj.pendingApplicantIds.filter((id) => id !== stuId);
     } else if (action === "complete") {
       proj.status = "Completed";
@@ -208,6 +306,9 @@ bootPage(({ config }) => {
   /* ---------- 7. Add-project modal & form ---------- */
   setupModal("project-modal", "open-project-modal-btn", "close-project-modal-btn");
 
+  // "+ Add Project" must always start with an empty form.
+  document.getElementById("open-project-modal-btn").addEventListener("click", () => setFormMode(null));
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -229,29 +330,50 @@ bootPage(({ config }) => {
       return;
     }
 
+    const found = Number(getValue("proj-found"));
     const projects = loadList(config, "projects");
-    projects.unshift({
-      id: createId("proj"),
+    const existing = projects.find((p) => p.id === editingId);
+    // People accepted in the app can't be removed by typing a smaller number.
+    const appMembers = existing ? (existing.acceptedMemberIds || []).length : 1;
+    if (!Number.isInteger(found) || found < appMembers || found > slotsTotal) {
+      showFormError("proj-form-error", `Members found must be from ${appMembers} to ${slotsTotal}.`);
+      return;
+    }
+
+    // The fields that both "add" and "edit" can change.
+    const fields = {
       title,
       description,
-      ownerId: activeUser.id,
       requiredSkills: skills,
       slotsTotal,
-      acceptedMemberIds: [activeUser.id], // the owner is the first team member
-      pendingApplicantIds: [],
       collaborationType: getValue("proj-type"),
-      status: "Open",
       deadline: getValue("proj-deadline") || defaultDeadline,
-      repoUrl: "",
-      liveUrl: ""
-    });
+      status: getValue("proj-status"),
+      outsideCount: found - appMembers
+    };
+
+    if (editingId) {
+      if (!existing || existing.ownerId !== activeUser.id) {
+        showFormError("proj-form-error", "This project can no longer be edited.");
+        return;
+      }
+      Object.assign(existing, fields); // keeps members, applicants and status
+    } else {
+      projects.unshift({
+        id: createId("proj"),
+        ...fields,
+        ownerId: activeUser.id,
+        acceptedMemberIds: [activeUser.id], // the owner is the first team member
+        pendingApplicantIds: [],
+        repoUrl: "",
+        liveUrl: ""
+      });
+    }
 
     if (saveList(config, "projects", projects)) {
-      form.reset();
-      document.getElementById("proj-deadline").value = defaultDeadline;
-      showFormError("proj-form-error", "");
+      showToast(editingId ? "Changes saved." : "Project published!");
+      setFormMode(null);
       closeModal("project-modal");
-      showToast("Project published!");
       renderProjects();
     }
   });

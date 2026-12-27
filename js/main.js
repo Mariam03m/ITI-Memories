@@ -51,6 +51,12 @@ function renderSharedChrome(config) {
           </span>
         </a>
 
+        <div class="nav-actions">
+<button id="search-btn" class="icon-btn search-btn" type="button" aria-label="Search students" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+          <form id="header-search" class="header-search" action="${pagesDir}students.html" role="search" hidden>
+            <input id="header-search-input" name="q" type="search" placeholder="Search students..." aria-label="Search students" />
+          </form>
+          <div class="main-menu">
         <button
           id="hamburger-btn"
           class="hamburger-btn"
@@ -58,7 +64,6 @@ function renderSharedChrome(config) {
           aria-label="Toggle navigation menu"
           aria-expanded="false"
         >☰</button>
-
         <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
           <a href="${root}index.html">Home</a>
           <a href="${pagesDir}freelance.html">Freelance Hub</a>
@@ -79,10 +84,10 @@ function renderSharedChrome(config) {
             </div>
           </div>
         </nav>
-
-        <div class="nav-actions">
-<a class="icon-btn" href="${pagesDir}students.html" aria-label="Search students"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
-<a class="icon-btn" href="${pagesDir}login.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><circle cx="12" cy="12" r="10"/><path d="M6 19c2-5 10-5 12 0"/></svg></a>          <span class="demo-pill" title="Demo Identity – Not Real Login">
+          </div>
+<a class="icon-btn account-btn" href="${pagesDir}login.html" title="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><circle cx="12" cy="12" r="10"/><path d="M6 19c2-5 10-5 12 0"/></svg>${
+            document.body.classList.contains("guest") ? "" : `<span class="welcome-text">Welcome, ${escapeHtml(activeUser.name.split(" ")[0])}</span>`
+          }</a>          <span class="demo-pill" title="Demo Identity – Not Real Login">
             Demo: ${escapeHtml(activeUser.name)} (Not real login)
           </span>
           <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle dark mode">
@@ -145,6 +150,24 @@ function renderSharedChrome(config) {
     });
   }
 
+  // Search icon: show or hide the search line. Enter opens the Students page.
+  const searchBtn = document.getElementById("search-btn");
+  const searchForm = document.getElementById("header-search");
+  if (searchBtn && searchForm) {
+    const searchBox = document.getElementById("header-search-input");
+    searchBtn.addEventListener("click", () => {
+      searchForm.hidden = !searchForm.hidden;
+      searchBtn.setAttribute("aria-expanded", String(!searchForm.hidden));
+      if (!searchForm.hidden) searchBox.focus();
+    });
+    searchBox.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      searchForm.hidden = true;
+      searchBtn.setAttribute("aria-expanded", "false");
+      searchBtn.focus();
+    });
+  }
+
   const moreBtn = document.getElementById("more-menu-btn");
   const dropdown = document.getElementById("more-dropdown");
   if (moreBtn && dropdown) {
@@ -175,6 +198,13 @@ async function bootPage(pageInitCallback) {
   renderSharedChrome(appState.config);
   if (typeof pageInitCallback === "function") {
     pageInitCallback(appState);
+  }
+  // On the Students page, run the search typed in the header.
+  const query = new URLSearchParams(window.location.search).get("q");
+  const studentSearch = document.getElementById("student-search");
+  if (query && studentSearch) {
+    studentSearch.value = query;
+    studentSearch.dispatchEvent(new Event("input"));
   }
   setupScrollReveal();
 }

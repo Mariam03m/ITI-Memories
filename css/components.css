@@ -848,3 +848,11 @@ input[type="file"]::file-selector-button {
   font-style: italic;
   color: var(--text-primary);
 }
+
+/* Freelance: my own project cards can be pressed */
+.project-card.is-mine { cursor: pointer; }
+
+.badge-mine {
+  background: #d8d7d2b6;
+  color: #3d2f00;
+}

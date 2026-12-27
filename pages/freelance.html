@@ -91,6 +91,20 @@
             </select>
           </div>
         </div>
+        <div class="grid-2">
+          <div class="form-field">
+            <label for="proj-status">Status *</label>
+            <select id="proj-status">
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="proj-found">Members found (including you) *</label>
+            <input id="proj-found" type="number" min="1" max="8" value="1" required />
+          </div>
+        </div>
         <div class="form-field">
           <label for="proj-deadline">Target Deadline *</label>
           <input id="proj-deadline" type="datetime-local" required />
