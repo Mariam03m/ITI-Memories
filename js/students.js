@@ -1,7 +1,5 @@
 /* ==========================================================================
-   ITI Memories - Students Directory & Demo Identity Switcher (students.js)
-   "Use Demo Profile" only changes who you ACT as in this browser.
-   It is NOT a real login.
+   ITI Memories - Students Directory (students.js)
    ========================================================================== */
 
 bootPage(({ config }) => {
@@ -9,30 +7,10 @@ bootPage(({ config }) => {
   const students = loadList(config, "students");
   const grid = document.getElementById("students-grid");
   const searchInput = document.getElementById("student-search");
-  const switcher = document.getElementById("demo-user-select");
-
-  /* ---------- 2. Demo identity ---------- */
-  function fillSwitcher() {
-    const activeId = getActiveUser(config).id;
-    switcher.innerHTML = students.map((s) => `
-      <option value="${escapeHtml(s.id)}" ${s.id === activeId ? "selected" : ""}>
-        Active Demo: ${escapeHtml(s.name)} (Not real login)
-      </option>
-    `).join("");
-  }
-
-  // Saves the chosen demo student, refreshes the header pill and the cards.
-  function switchDemoUser(studentId) {
-    setActiveUserId(config, studentId);
-    switcher.value = studentId;
-    renderSharedChrome(config);
-    renderStudents();
-    showToast("Demo profile switched (not a real login).");
-  }
 
   /* ---------- 3. Render ---------- */
-  function createStudentCard(s, activeId) {
-    const activeBadge = s.id === activeId ? `<span class="badge badge-open">Active Demo</span>` : "";
+  function createStudentCard(s, activeId, loggedIn) {
+    const activeBadge = loggedIn && s.id === activeId ? `<span class="badge badge-open">You</span>` : "";
     return `
       <article class="card">
         <div class="student-portrait">
@@ -48,7 +26,6 @@ bootPage(({ config }) => {
         <div class="skill-list">${createSkillChips(s.skills)}</div>
         <div class="card-footer-row small-text">
           <span class="text-muted">Birthday: ${escapeHtml(s.birthDate)}</span>
-          <button class="btn btn-secondary btn-small" data-select-stu="${escapeHtml(s.id)}">Use Demo Profile</button>
         </div>
       </article>
     `;
@@ -56,6 +33,7 @@ bootPage(({ config }) => {
 
   function renderStudents() {
     const activeId = getActiveUser(config).id;
+    const loggedIn = Boolean(localStorage.getItem(makeKey(config, "session")));
     const query = searchInput.value.trim().toLowerCase();
 
     const visible = students.filter((s) => {
@@ -63,19 +41,12 @@ bootPage(({ config }) => {
       return searchText.includes(query);
     });
 
-    renderList(grid, visible, (s) => createStudentCard(s, activeId), "No matching students.");
+    renderList(grid, visible, (s) => createStudentCard(s, activeId, loggedIn), "No matching students.");
   }
 
   /* ---------- 4. Events ---------- */
-  switcher.addEventListener("change", () => switchDemoUser(switcher.value));
   searchInput.addEventListener("input", renderStudents);
 
-  grid.addEventListener("click", (event) => {
-    const btn = event.target.closest("button[data-select-stu]");
-    if (btn) switchDemoUser(btn.dataset.selectStu);
-  });
-
   /* ---------- 5. First render ---------- */
-  fillSwitcher();
   renderStudents();
 });

@@ -87,9 +87,7 @@ function renderSharedChrome(config) {
           </div>
 <a class="icon-btn account-btn" href="${pagesDir}login.html" title="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><circle cx="12" cy="12" r="10"/><path d="M6 19c2-5 10-5 12 0"/></svg>${
             document.body.classList.contains("guest") ? "" : `<span class="welcome-text">Welcome, ${escapeHtml(activeUser.name.split(" ")[0])}</span>`
-          }</a>          <span class="demo-pill" title="Demo Identity – Not Real Login">
-            Demo: ${escapeHtml(activeUser.name)} (Not real login)
-          </span>
+          }</a>
           <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle dark mode">
             ${currentTheme === "dark" ? "Light" : "Dark"}
           </button>
