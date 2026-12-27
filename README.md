@@ -55,22 +55,6 @@ python -m http.server 5500
 
 Then open `http://localhost:5500` in a browser.
 
-## Deploy to GitHub Pages
-
-The repository includes a GitHub Actions workflow that deploys the static site whenever changes are pushed to `main`.
-
-1. Push the repository to GitHub.
-2. Open **Settings → Pages** in the GitHub repository.
-3. Under **Build and deployment**, select **GitHub Actions** as the source.
-4. Open the **Actions** tab and run or wait for **Deploy to GitHub Pages**.
-5. Use the deployment URL displayed by the workflow or the Pages environment.
-
-For a manual deployment, use **Actions → Deploy to GitHub Pages → Run workflow**.
-
-Live deployment:
-
-- https://mariam03m.github.io/ITI-Memories/
-
 ## First-Time Use
 
 1. Open the home page as a guest.
